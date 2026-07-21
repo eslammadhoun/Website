@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orthopedic Corner — Summit</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1a6ab1;
+      --accent: #00b4d8;
+      --accent-soft: #90e0ef;
+      --bg: #f0f4f8;
+      --white: #ffffff;
+      --dark: #0d1b2a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --card-bg: #ffffff;
+      --section-locked: #e8f0f8;
+      --gradient: linear-gradient(135deg, #0f4c81 0%, #00b4d8 100%);
+      --gradient-dark: linear-gradient(135deg, #0d1b2a 0%, #0f4c81 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      background-image: url('Website-backgroundImage.jpeg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 30, 0.65);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sections-nav,
+    .layout,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      background: var(--gradient-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0, 180, 216, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 180, 216, 0.2);
+      border: 1px solid rgba(0, 180, 216, 0.4);
+      color: var(--accent-soft);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      max-width: 800px;
+      animation: fadeDown 0.9s 0.1s ease both;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 600px;
+      margin-top: 20px;
+      line-height: 1.7;
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    .hero-quote {
+      margin-top: 40px;
+      padding: 24px 36px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      max-width: 680px;
+      text-align: left;
+      color: rgba(255, 255, 255, 0.8);
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.7;
+      animation: fadeDown 1.1s 0.3s ease both;
+    }
+
+    .hero-scroll {
+      margin-top: 60px;
+      animation: fadeDown 1.2s 0.5s ease both;
+    }
+
+    .hero-scroll a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .hero-scroll a:hover {
+      color: var(--accent);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+      animation: scrollLine 1.6s ease-in-out infinite;
+    }
+
+    /* ── Sections Nav ── */
+    .sections-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sections-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: max-content;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .nav-item .num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--section-locked);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s;
+    }
+
+    .nav-item.active .num,
+    .nav-item:hover .num {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-item.unlocked .num {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    /* ── Section Cards ── */
+    .section-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s;
+    }
+
+    .section-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-card:hover {
+      box-shadow: 0 12px 40px rgba(15, 76, 129, 0.14);
+    }
+
+    /* Section Header */
+    .sec-header {
+      padding: 40px 48px 36px;
+      background: var(--gradient);
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .sec-num {
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.2);
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .sec-titles {
+      flex: 1;
+    }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.25;
+    }
+
+    .sec-title-ar {
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 6px;
+      direction: rtl;
+    }
+
+    /* Dual side-by-side images (Section 12) */
+    .dual-image-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 36px 48px 0;
+      flex-wrap: wrap;
+      line-height: 0;
+    }
+
+    .dual-image-wrap .sec-image {
+      max-width: 46%;
+      flex: 1 1 260px;
+    }
+
+    @media (max-width: 640px) {
+      .dual-image-wrap .sec-image { max-width: 100%; }
+    }
+
+    /* Section Image */
+    .sec-image-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 36px 48px 0;
+      line-height: 0;
+    }
+
+    .sec-image {
+      max-width: 680px;
+      width: 100%;
+      max-height: 460px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(15, 76, 129, 0.15);
+      transition: transform 0.5s ease, box-shadow 0.3s ease;
+    }
+
+    .section-card:hover .sec-image {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(15, 76, 129, 0.22);
+    }
+
+    /* Section Body */
+    .sec-body {
+      padding: 48px;
+    }
+
+    /* Language tabs */
+    .lang-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .lang-tab {
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .lang-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Content panes */
+    .content-pane {
+      display: none;
+    }
+
+    .content-pane.active {
+      display: block;
+    }
+
+    .content-pane.ar {
+      direction: rtl;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+    }
+
+    .prose h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 32px 0 12px;
+    }
+
+    .prose p {
+      font-size: 0.975rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .prose ul {
+      list-style: none;
+      margin: 12px 0 20px;
+    }
+
+    .prose ul li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .prose ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .content-pane.ar .prose ul li {
+      padding-left: 0;
+      padding-right: 22px;
+    }
+
+    .content-pane.ar .prose ul li::before {
+      left: auto;
+      right: 0;
+    }
+
+    .callout {
+      background: linear-gradient(135deg, rgba(15, 76, 129, 0.05) 0%, rgba(0, 180, 216, 0.08) 100%);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--primary);
+      font-style: italic;
+    }
+
+    .content-pane.ar .callout {
+      border-left: none;
+      border-right: 4px solid var(--accent);
+      border-radius: 12px 0 0 12px;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .highlight-card {
+      background: linear-gradient(135deg, #e8f4fd, #d0eaf9);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .highlight-card .hc-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card .hc-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .highlight-card .hc-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .welcome-box {
+      background: var(--gradient);
+      border-radius: 16px;
+      padding: 32px 36px;
+      color: white;
+      margin-top: 32px;
+    }
+
+    .welcome-box h3 {
+      color: var(--accent-soft) !important;
+      margin-top: 0 !important;
+      font-size: 1rem;
+    }
+
+    .welcome-box p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+    }
+
+    /* Locked section */
+    .section-card.locked .sec-header {
+      background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    }
+
+    .section-card.locked .sec-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--section-locked);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .lock-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--muted);
+    }
+
+    .lock-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .lock-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 300px;
+    }
+
+    .coming-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 18px;
+      background: rgba(0, 180, 216, 0.1);
+      border: 1px solid rgba(0, 180, 216, 0.3);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-light);
+      letter-spacing: 1px;
+    }
+
+    /* ── Sub-sections ── */
+    .subsection {
+      padding: 0 0 48px;
+    }
+
+    .subsection+.subsection {
+      border-top: 2px solid rgba(15, 76, 129, 0.08);
+      padding-top: 48px;
+    }
+
+    .subsection-image-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
+      line-height: 0;
+    }
+
+    .subsection-image {
+      max-width: 640px;
+      width: 100%;
+      max-height: 440px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(15, 76, 129, 0.15);
+      transition: transform 0.5s ease, box-shadow 0.3s ease;
+    }
+
+    .subsection-image-wrap:hover .subsection-image {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(15, 76, 129, 0.22);
+    }
+
+    .subsection-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(15, 76, 129, 0.1), rgba(0, 180, 216, 0.12));
+      border: 1px solid rgba(0, 180, 216, 0.25);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .subsection-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .subsection-title-ar {
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 1.15rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--accent);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+      }
+    }
+
+    @keyframes scrollLine {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+      }
+
+      51% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sec-header {
+        padding: 28px 28px 24px;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .sec-num {
+        font-size: 2.5rem;
+      }
+
+      .sec-body {
+        padding: 28px;
+      }
+
+      .layout {
+        padding: 40px 16px;
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-box {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> Orthopedic Summit 2026</div>
+    <h1>Welcome to the<br /><span>Orthopedic Corner</span></h1>
+    <p class="hero-sub">A comprehensive 13-section journey through musculoskeletal medicine — designed for future
+      clinicians.</p>
+    <blockquote class="hero-quote">
+      "Orthopedics is not just the science of healing broken bones; it is the art of restoring human movement, function,
+      and alignment."
+    </blockquote>
+    <div class="hero-scroll">
+      <a href="#sections">
+        <div class="scroll-line"></div>
+        Explore Sections
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ STICKY NAV ══ -->
+  <nav class="sections-nav" id="sections">
+    <div class="nav-inner">
+      <a class="nav-item unlocked active" href="#section-1"><span class="num">1</span> Introduction</a>
+      <a class="nav-item unlocked" href="#section-2"><span class="num">2</span> Core Bone Biology</a>
+      <a class="nav-item unlocked" href="#section-3"><span class="num">3</span> Fracture Types</a>
+      <a class="nav-item unlocked" href="#section-4"><span class="num">4</span> PT Management</a>
+      <a class="nav-item unlocked" href="#section-5"><span class="num">5</span> Dislocations</a>
+      <a class="nav-item unlocked" href="#section-6"><span class="num">6</span> Treatment Pyramid</a>
+      <a class="nav-item unlocked" href="#section-7"><span class="num">7</span> Lower Extremity</a>
+      <a class="nav-item unlocked" href="#section-8"><span class="num">8</span> Upper Extremity</a>
+      <a class="nav-item unlocked" href="#section-9"><span class="num">9</span> Spinal Fractures</a>
+      <a class="nav-item unlocked" href="#section-10"><span class="num">10</span> X-Ray ABCD</a>
+      <a class="nav-item unlocked" href="#section-11"><span class="num">11</span> Clinical Matrix</a>
+      <a class="nav-item unlocked" href="#section-12"><span class="num">12</span> Spine &amp; Posture</a>
+      <a class="nav-item unlocked" href="#section-13"><span class="num">13</span> Gait Analysis</a>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="layout">
+
+    <!-- ── SECTION 1 ── -->
+    <article class="section-card" id="section-1">
+      <div class="sec-header">
+        <div class="sec-num">01</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 1 — Introduction</div>
+          <div class="sec-title">Welcome to the Orthopedic Corner</div>
+          <div class="sec-title-ar">أهلاً بك في ركن العظام</div>
+        </div>
+      </div>
+
+      <div class="sec-image-wrap">
+        <img src="first-section-image.jpeg" alt="Orthopedic Corner — Section 1" class="sec-image" />
+      </div>
+
+      <div class="sec-body">
+        <!-- Language Toggle -->
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s1')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s1')">العربية</button>
+        </div>
+
+        <!-- English -->
+        <div class="content-pane active" id="s1-en">
+          <div class="prose">
+
+            <h3>What is Orthopedics? (The True Definition)</h3>
+            <p>When most people hear the word <strong>"Orthopedics"</strong>, the first image that comes to mind is a
+              plaster cast or a broken bone (fracture). While managing fractures is a vital part of the field, it is
+              only the tip of the iceberg.</p>
+            <p>Orthopedics is the medical and rehabilitative specialty dedicated to the <strong>preservation,
+                investigation, and restoration</strong> of the Musculoskeletal System. This intricate system is the
+              literal framework of the human body, enabling every movement we make.</p>
+
+            <h3>It's Much More Than Fractures: The Soft Tissue Ecosystem</h3>
+            <p>To truly understand orthopedic physical therapy, we must look beyond the rigid skeleton. The human body
+              moves through a complex, interconnected network where bones act as levers, but the soft tissues are the
+              drivers, stabilizers, and connectors.</p>
+            <p>In this clinic, we dive deep into the vital components that dictate orthopedic health:</p>
+
+            <div class="highlight-grid">
+              <div class="highlight-card">
+                <div class="hc-icon">💪</div>
+                <div class="hc-title">Muscles &amp; Tendons</div>
+                <div class="hc-desc">The engines that generate force and transmit it to bones.</div>
+              </div>
+              <div class="highlight-card">
+                <div class="hc-icon">🔗</div>
+                <div class="hc-title">Ligaments &amp; Capsules</div>
+                <div class="hc-desc">Tough fibrous bands providing essential joint stability.</div>
+              </div>
+              <div class="highlight-card">
+                <div class="hc-icon">🛡️</div>
+                <div class="hc-title">Cartilage</div>
+                <div class="hc-desc">The shock-absorbing cushion ensuring smooth, friction-free movement.</div>
+              </div>
+            </div>
+
+            <h3>The Core of Biomechanics: Spine Management &amp; Posture</h3>
+            <p>An essential pillar of Orthopedics that goes far beyond sudden trauma is <strong>Spinal Health and
+                Postural Alignment</strong>. As physical therapists, we are the architects of human posture — we analyze
+              how the spine supports the entire kinetic chain.</p>
+            <p>A massive portion of orthopedic clinical practice involves diagnosing and managing spinal deviations and
+              postural syndromes, including:</p>
+            <ul>
+              <li><strong>Hyperlordosis:</strong> An excessive inward curvature of the lower back (lumbar spine), often
+                linked to muscle imbalances like anterior pelvic tilt.</li>
+              <li><strong>Hyperkyphosis:</strong> An exaggerated forward rounding of the upper back (thoracic spine),
+                commonly seen in slouching postures or degenerative conditions.</li>
+              <li><strong>Scoliosis:</strong> A complex, three-dimensional lateral curvature of the spine that requires
+                precise structural and functional evaluation.</li>
+              <li><strong>Postural Syndromes:</strong> Chronic mechanical neck and back pain caused by prolonged poor
+                ergonomics (like modern "Text Neck" or forward head posture).</li>
+            </ul>
+            <p>Understanding the biomechanics of the spine allows us to restore normal alignment, balance core muscle
+              forces, and relieve chronic stress on spinal discs and nerves.</p>
+
+            <h3>The Role of Physical Therapy in Orthopedics</h3>
+            <p>Our mission as physical therapists is to analyze biomechanics, restore joint arthrokinematics, retrain
+              neuromuscular control, and manage pain through evidence-based interventions. We holistically treat:</p>
+            <ul>
+              <li><strong>Acute Injuries:</strong> Sprains, strains, and ligamentous tears (e.g., ACL or Meniscus).</li>
+              <li><strong>Chronic &amp; Degenerative Conditions:</strong> Osteoarthritis, spinal stenosis, and chronic
+                discopathic pain.</li>
+              <li><strong>Post-Surgical Rehabilitation:</strong> Joint replacements (THR/TKR), spinal fusions, and
+                corrective orthopedic surgeries.</li>
+            </ul>
+
+            <div class="welcome-box">
+              <h3>Message to Our New Trainees</h3>
+              <p>Welcome to your clinical rotation! As you step into the orthopedic ward, challenge yourself to look at
+                the patient holistically. Don't just treat the X-ray; <em>treat the movement impairment</em>. Look at
+                the muscle imbalances, evaluate the spinal alignment, assess the tissue healing phases — and remember:
+                every bone depends on the alignment of the spine and the soft tissue around it to move efficiently.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arabic -->
+        <div class="content-pane ar" id="s1-ar">
+          <div class="prose">
+
+            <div class="callout">
+              "تخصص العظام مش بس علم لعلاج العظام المكسورة؛ هو فن استعادة حركة الإنسان، ووظيفته، واستقامته."
+            </div>
+
+            <h3>شو هو تخصص العظام؟ (التعريف الحقيقي)</h3>
+            <p>لما معظم الناس بيسمعوا كلمة "عظام" (Orthopedics)، أول صورة بتيجي ببالهم هي الجبس أو العظم المكسور
+              (الكسور). وصحيح إنو التعامل مع الكسور جزء أساسي من هاد المجال، بس هاد الإشي هو مجرد قشرة من برّا (رأس جبل
+              الجليد).</p>
+            <p>تخصص العظام هو التخصص الطبي والتأهيلي المخصص للحفاظ على <strong>الجهاز العضلي الهيكلي</strong>، وفحصه،
+              واستعادته. هاد الجهاز المعقد هو حرفياً الهيكل الأساسي لجسم الإنسان، وهو اللي بيمكنّا من كل حركة بنعملها.
+            </p>
+
+            <h3>الموضوع أكبر بكثير من مجرد كسور: منظومة الأنسجة الرخوة</h3>
+            <p>عشان نفهم العلاج الطبيعي للعظام بجد، لازم نتطلع لأبعد من الهيكل العظمي الصلب. جسم الإنسان بيتحرك من خلال
+              شبكة معقدة ومترابطة؛ العظام فيها بتشتغل كـ "روافع"، بس الأنسجة الرخوة هي المحركات، والمثبتات، والروابط.
+            </p>
+            <p>في هاي العيادة، بنتعمق في المكونات الحيوية اللي بتتحكم بصحة العظام:</p>
+            <ul>
+              <li><strong>العضلات والأوتار:</strong> هي المحركات اللي بتولد القوة وبتنقلها للعظام.</li>
+              <li><strong>الأربطة وكبسولات المفاصل:</strong> هي الأحزمة الليفية القوية اللي بتعطي المفصل ثباته الأساسي.
+              </li>
+              <li><strong>الغضاريف:</strong> هي الوسادة اللي بتمتص الصدمات وبتضمن حركة ناعمة وبدون احتكاك.</li>
+            </ul>
+
+            <h3>جوهر الميكانيكا الحيوية: إدارة العمود الفقري والقوام</h3>
+            <p>عمود أساسي في تخصص العظام—وبروح لأبعد بكثير من الإصابات المفاجئة—هو <strong>صحة العمود الفقري واستقامة
+                القوام</strong>. كأخصائيين علاج طبيعي، إحنا مهندسين قوام الإنسان. ما بنطلع بس على مفاصل معزولة؛ إحنا
+              بنحلل كيف العمود الفقري بيدعم السلسلة الحركية كاملة.</p>
+            <p>جزء كبير وضخم من الممارسة السريرية للعظام بيشمل تشخيص والتعامل مع انحرافات العمود الفقري ومتلازمات
+              القوام، ومنها:</p>
+            <ul>
+              <li><strong>البخع أو زيادة اللوردوز (Hyperlordosis):</strong> انحناء مفرط لجوا في أسفل الظهر (الفقرات
+                القطنية)، وغالباً بكون مرتبط بعدم توازن العضلات زي ميلان الحوض الأمامي.</li>
+              <li><strong>الحدَب أو زيادة الكايفوز (Hyperkyphosis):</strong> تقوس مفرط لقدام في أعلى الظهر (الفقرات
+                الصدرية)، وبنشوفه عادةً في وضعيات الانحناء (الارتخاء) أو الحالات الانتكاسية.</li>
+              <li><strong>الجَنَف أو السكوليوز (Scoliosis):</strong> انحناء جانبي معقد وثلاثي الأبعاد في العمود الفقري،
+                وبيحتاج لتقييم هيكلي ووظيفي دقيق.</li>
+              <li><strong>متلازمات القوام (Postural Syndromes):</strong> آلام الرقبة والظهر الميكانيكية المزمنة الناتجة
+                عن وضعيات الجلوس والشغل الغلط لفترات طويلة (زي "رقبة النصوص" الناتجة عن الموبايل، أو وضعية الرأس
+                المتقدمة لقدام).</li>
+            </ul>
+            <p>فهم الميكانيكا الحيوية للعمود الفقري بيسمح لنا نرجع الاستقامة الطبيعية، ونوازن قوى عضلات الكور (المركز)،
+              ونخفف الضغط المزمن عن ديسكات العمود الفقري والأعصاب.</p>
+
+            <h3>دور العلاج الطبيعي في تخصص العظام</h3>
+            <p>مهمتنا كأخصائيين علاج طبيعي هي تحليل الميكانيكا الحيوية، واستعادة حركية المفاصل، وإعادة تدريب التحكم
+              العصبي العضلي، والتعامل مع الألم من خلال تدخلات مبنية على الأدلة العلمية. إحنا بنعالج بشكل شمولي:</p>
+            <ul>
+              <li><strong>الإصابات الحادة:</strong> الالتواءات، والتمزقات العضلية، وتمزقات الأربطة (زي الرباط الصليبي أو
+                الغضروف الهلالي).</li>
+              <li><strong>الحالات المزمنة والانتكاسية:</strong> خشونة المفاصل (الاحتكاك)، وتضيق القناة الشوكية، وآلام
+                الديسك المزمنة.</li>
+              <li><strong>تأهيل ما بعد الجراحة:</strong> عمليات تبديل المفاصل (تبديل مفصل الورك أو الركبة الكامل)،
+                وتثبيت فقرات العمود الفقري، وجراحات العظام التصحيحية.</li>
+            </ul>
+
+            <div class="welcome-box">
+              <h3>رسالة لمتدربينا الجدد</h3>
+              <p>أهلاً بكم في جولتكم السريرية! وإنتوا بتخطوا أول خطواتكم في قسم العظام، تحدوا حالكم إنكم تتطلعوا على
+                المريض بنظرة شمولية. <em>ما تعالجوا مجرد صورة الأشعة؛ عالجوا الخلل في الحركة.</em> اتطلعوا على عدم توازن
+                العضلات، قيموا استقامة العمود الفقري، افحصوا مراحل شفاء الأنسجة، وتذكروا دايماً: كل عظمة بتعتمد على
+                استقامة العمود الفقري والأنسجة الرخوة اللي حواليها عشان تتحرك بكفاءة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── SECTIONS 2–13 ── -->
+
+    <article class="section-card" id="section-2">
+      <div class="sec-header">
+        <div class="sec-num">02</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 2 — Core Bone Biology</div>
+          <div class="sec-title">The Haversian System &amp; Bone Adaptation</div>
+          <div class="sec-title-ar">جهاز هافرس وتكيّف العظام</div>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s2')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s2')">العربية</button>
+        </div>
+
+        <!-- ══ ENGLISH ══ -->
+        <div class="content-pane active" id="s2-en">
+
+          <div class="subsection">
+            <div class="subsection-image-wrap">
+              <img src="Section2.1-image.jpeg" alt="The Haversian System" class="subsection-image" />
+            </div>
+            <div class="subsection-tag">2.1 — Haversian System</div>
+            <div class="subsection-title">Core Bone Biology: The Haversian System</div>
+            <div class="prose">
+              <h3>What is the Haversian System?</h3>
+              <p>To understand bone healing, we must first look at how bone keeps itself alive. Compact bone is made of microscopic, cylindrical structural units called <strong>Haversian Systems</strong> (or Osteons).</p>
+              <p>At the center of each osteon is a vertical <strong>Haversian Canal</strong> containing a blood vessel that supplies oxygen and nutrients. These vertical canals are connected horizontally by <strong>Volkmann's Canals</strong>, creating an intricate, living blood network inside the bone.</p>
+              <h3>The PT Clinical Reality: Why Does This Matter for Bone Healing?</h3>
+              <p>As physical therapists, we don't just look at the bone shape on an X-ray; we analyze the state of its internal blood network. When a bone fractures, these Haversian blood vessels are instantly severed. The pattern of the fracture directly dictates how much of the Haversian network is destroyed:</p>
+              <ul>
+                <li><strong>Transverse Fractures:</strong> The fracture line cuts at a single, clean horizontal level. Because the osteons are all severed at the same level, the remaining blood supply above and below is intact and aligned — healing is faster and cleaner.</li>
+                <li><strong>Spiral or Oblique Fractures:</strong> A diagonal or twisting force severs Haversian systems at <em>multiple vertical levels</em>. This widespread vascular damage makes the healing path harder, more unpredictable, and requiring more time.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-image-wrap">
+              <img src="Section2.2-image.jpeg" alt="Wolff's Law — Bone Adaptation" class="subsection-image" />
+            </div>
+            <div class="subsection-tag">2.2 — Bone Adaptation</div>
+            <div class="subsection-title">How Bones Adapt to Load: The Living Architecture</div>
+            <div class="prose">
+              <h3>The Golden Rule: Use It or Lose It!</h3>
+              <p>Bone tissue reacts directly to physical stress. Bones grow stronger when loaded, and become weak and brittle when neglected. This is governed by <strong>Wolff's Law</strong>:</p>
+              <div class="callout">"Bone remodels and places itself along the lines of mechanical stress."</div>
+              <p>Weight-bearing activities (walking, standing, resistance training) send electrical signals to bone cells (Osteocytes), commanding them to deposit more calcium and collagen — <strong>More load = Stronger, denser bone.</strong> Conversely, prolonged bed rest leads to rapid <strong>Disuse Osteoporosis</strong>.</p>
+              <h3>The Ultimate Clinical Example: The Femoral Neck</h3>
+              <p>Every step creates massive mechanical bending forces on the femoral neck. To survive this daily stress, bone fibers organize themselves into a brilliant, cross-hatched architectural grid designed to absorb that specific walking load.</p>
+              <div class="highlight-grid">
+                <div class="highlight-card">
+                  <div class="hc-icon">⚠️</div>
+                  <div class="hc-title">Ward's Triangle</div>
+                  <div class="hc-desc">A naturally hollow zone inside the femoral neck that receives less direct mechanical load.</div>
+                </div>
+                <div class="highlight-card">
+                  <div class="hc-icon">🦴</div>
+                  <div class="hc-title">Healthy Individuals</div>
+                  <div class="hc-desc">Regular weight-bearing keeps the entire area resilient and dense.</div>
+                </div>
+                <div class="highlight-card">
+                  <div class="hc-icon">👴</div>
+                  <div class="hc-title">Geriatric / Osteoporotic</div>
+                  <div class="hc-desc">Ward's Triangle loses density first — the #1 site for femoral neck fracture after a simple fall.</div>
+                </div>
+              </div>
+              <div class="welcome-box">
+                <h3>Why This Matters to Us as Physical Therapists</h3>
+                <p>When we prescribe early, controlled weight-bearing for a post-fracture patient, we are literally triggering Wolff's Law — <em>commanding the body to rebuild the bone stronger!</em></p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /s2-en -->
+
+        <!-- ══ ARABIC ══ -->
+        <div class="content-pane ar" id="s2-ar">
+
+          <div class="subsection">
+            <div class="subsection-image-wrap">
+              <img src="Section2.1-image.jpeg" alt="جهاز هافرس" class="subsection-image" />
+            </div>
+            <div class="subsection-tag">2.1 — جهاز هافرس</div>
+            <div class="subsection-title subsection-title-ar">البيولوجيا الأساسية للعظام: جهاز هافرس</div>
+            <div class="prose">
+              <h3>شو هو جهاز هافرس؟</h3>
+              <p>عشان نفهم كيف العظم بيشفى، لازم أول إشي نتطلع على كيف العظم بيحافظ على حاله حيّاً. العظم المدمج بيتكون من وحدات تركيبية أسطوانية مجهرية بنسميها <strong>أجهزة هافرس (Osteons)</strong>.</p>
+              <p>في مركز كل قون في قناة عمودية اسمها <strong>قناة هافرس (Haversian Canal)</strong> جواتها وعاء دموي. هاي القنوات بتتوصل أفقياً عن طريق <strong>قنوات فولكمان (Volkmann's Canals)</strong>، وهيك بتشكل شبكة دم حية ومعقدة جوا العظم.</p>
+              <h3>الواقع السريري: ليش هاد بيمنا في شفاء العظام؟</h3>
+              <p>كأخصائيين علاج طبيعي، إحنا بنحلل حالة شبكة الدم الداخلية. لما العظم ينكسر، أوعية هافرس بتنقطع فوراً. شكل الكسر بيحدد قديش تدمر من الشبكة:</p>
+              <ul>
+                <li><strong>الكسور المستعرضة:</strong> خط الكسر بيقطع على مستوى أفقي واحد ونظيف. التغذية الدموية فوق وتحت بتكون سليمة — الشفاء أسرع وأنظف.</li>
+                <li><strong>الكسور الحلزونية أو المائلة:</strong> القوة الحلزونية بتقطع أجهزة هافرس على <em>مستويات عمودية متعددة</em> — الشفاء أصعب، مش متوقع، وبيحتاج وقت أطول.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-image-wrap">
+              <img src="Section2.2-image.jpeg" alt="قانون وولف" class="subsection-image" />
+            </div>
+            <div class="subsection-tag">2.2 — تكيّف العظام</div>
+            <div class="subsection-title subsection-title-ar">كيف بتتكيف العظام مع الأحمال: الهندسة المعمارية الحية</div>
+            <div class="prose">
+              <h3>القاعدة الذهبية: استخدمه أو بتخسره!</h3>
+              <p>نسيج العظم بيتفاعل مباشرة مع الضغط الجسدي. هاد بيحكمه <strong>قانون وولف (Wolff's Law)</strong>:</p>
+              <div class="callout">"العظم بيمر بعملية إعادة تشكيل ويترتب على طول خطوط الضغط الميكانيكي."</div>
+              <p>أنشطة تحميل الوزن بتبعت إشارات كهربائية لخلايا العظام (Osteocytes) تأمرها ترسب كالسيوم أكثر — <strong>حمل أكبر = عظم أقوى.</strong> وعلى العكس، الراحة في التخت لفترة طويلة بتؤدي لـ <strong>هشاشة العظام من عدم الاستخدام.</strong></p>
+              <h3>المثال السريري الأبرز: عنق عظمة الفخذ</h3>
+              <p>كل خطوة بتعمل قوى انحناء هائلة على عنق الفخذ. الألياف العظمية بترتب حالها على شكل شبكة هندسية متقاطعة مصممة بدقة لامتصاص هاد الحمل.</p>
+              <div class="highlight-grid">
+                <div class="highlight-card">
+                  <div class="hc-icon">⚠️</div>
+                  <div class="hc-title">مثلث وارد</div>
+                  <div class="hc-desc">منطقة فاضية طبيعياً جوا عنق الفخذ بتستقبل ضغط ميكانيكي أقل مباشر.</div>
+                </div>
+                <div class="highlight-card">
+                  <div class="hc-icon">🦴</div>
+                  <div class="hc-title">الأشخاص الأصحاء</div>
+                  <div class="hc-desc">تحميل الوزن بانتظام بيحافظ على قوة المنطقة كاملة.</div>
+                </div>
+                <div class="highlight-card">
+                  <div class="hc-icon">👴</div>
+                  <div class="hc-title">كبار السن / الهشاشة</div>
+                  <div class="hc-desc">مثلث وارد أول منطقة بتفقد كثافتها — الأكثر شيوعاً لكسر عنق الفخذ بعد سقطة بسيطة.</div>
+                </div>
+              </div>
+              <div class="welcome-box">
+                <h3>ليش هاد بيمنا كأخصائيين علاج طبيعي؟</h3>
+                <p>لما نوصف تحميل وزن مبكر ومدروس بعد الكسر، إحنا حرفياً بنحفز قانون وولف — <em>بنأمر الجسم يعيد بناء العظم بشكل أقوى!</em></p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /s2-ar -->
+      </div>
+    </article>
+
+    <!-- ── SECTION 3 ── -->
+    <article class="section-card" id="section-3">
+      <div class="sec-header">
+        <div class="sec-num">03</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 3 — Fracture Classification</div>
+          <div class="sec-title">Understanding Fractures: The Clinical Breakdown</div>
+          <div class="sec-title-ar">فهم الكسور: التفصيل السريري</div>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s3')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s3')">العربية</button>
+        </div>
+
+        <!-- EN -->
+        <div class="content-pane active" id="s3-en">
+          <div class="subsection-image-wrap">
+            <img src="section3-image.jpeg" alt="Fracture Classification" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>What is a Fracture?</h3>
+            <p>A fracture is defined as a disruption or breach in the continuity of the bone cortex. It occurs when the mechanical load applied to the bone exceeds its physiological threshold. As physical therapists, we analyze these fractures to understand the loss of biomechanical integrity and to tailor our rehabilitation protocols accordingly.</p>
+
+            <h3>1. Simple vs. Complex — Classification by Skin Integrity</h3>
+            <ul>
+              <li><strong>Closed (Simple) Fracture:</strong> The bone is broken, but the skin remains intact with no communication between the fracture site and the external environment.</li>
+              <li><strong>Open (Compound) Fracture:</strong> Bone fragments have pierced through the skin. These are considered medical emergencies due to the high risk of infection (osteomyelitis).</li>
+            </ul>
+
+            <h3>2. Classification by Fracture Configuration (The Shape)</h3>
+            <ul>
+              <li><strong>Transverse:</strong> A clean, horizontal break across the bone axis.</li>
+              <li><strong>Oblique:</strong> An angled break across the bone.</li>
+              <li><strong>Spiral:</strong> A twisting (torsional) fracture — complex as it disrupts Haversian systems across multiple levels.</li>
+              <li><strong>Comminuted:</strong> The bone is shattered into more than two fragments.</li>
+              <li><strong>Segmental:</strong> Two fracture levels creating a detached intermediate segment.</li>
+              <li><strong>Greenstick:</strong> An incomplete "bending" fracture — only one side of the cortex breaks; common in children.</li>
+              <li><strong>Avulsion:</strong> A bone fragment is pulled away at a tendon or ligament attachment site.</li>
+              <li><strong>Impacted:</strong> Bone ends driven into each other due to axial compression.</li>
+              <li><strong>Torus (Buckle):</strong> Cortex "buckles" without fully breaking — caused by longitudinal compression.</li>
+              <li><strong>Linear:</strong> A longitudinal crack along the bone axis without traversing it.</li>
+            </ul>
+
+            <h3>3. Classification by Displacement (The Alignment)</h3>
+            <ul>
+              <li><strong>Non-displaced:</strong> Fragments remain in anatomical alignment.</li>
+              <li><strong>Displaced — Translation:</strong> Side-to-side movement of bone ends.</li>
+              <li><strong>Displaced — Angulation:</strong> Tilted positioning relative to the bone axis.</li>
+              <li><strong>Displaced — Distraction:</strong> Bone fragments pulled apart, leaving a gap.</li>
+              <li><strong>Displaced — Overriding:</strong> Fragments overlap, resulting in limb shortening.</li>
+            </ul>
+
+            <div class="callout">💡 Clinical Pearl: "Always correlate the fracture pattern with the patient's function. A Comminuted or Displaced fracture signals significant soft tissue trauma and compromised stability — dictating a strictly non-weight-bearing approach during early healing."</div>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="content-pane ar" id="s3-ar">
+          <div class="subsection-image-wrap">
+            <img src="section3-image.jpeg" alt="تصنيف الكسور" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>شو هو الكسر؟</h3>
+            <p>الكسر بتعريفه هو انقطاع أو شرخ في استمرارية قشرة العظم (Bone cortex). بيصير لما الحمل الميكانيكي الواقع على العظمة يتجاوز قدرتها الفسيولوجية على التحمل. كأخصائيين علاج طبيعي، إحنا بنحلل الكسور عشان نفهم كيف فُقدت السلامة الميكانيكية ونركّب بروتوكولات التأهيل المناسبة.</p>
+
+            <h3>1. الكسر البسيط مقابل المعقد — التصنيف حسب سلامة الجلد</h3>
+            <ul>
+              <li><strong>الكسر المغلق (Closed):</strong> العظمة مكسورة، بس الجلد بضل سليم وما في تواصل مع الخارج.</li>
+              <li><strong>الكسر المفتوح (Open/Compound):</strong> شظايا العظم بتخترق الجلد — حالة طوارئ بسبب خطر التهاب العظم والنقي (Osteomyelitis).</li>
+            </ul>
+
+            <h3>2. التصنيف حسب شكل الكسر</h3>
+            <ul>
+              <li><strong>المستعرض (Transverse):</strong> كسر أفقي نظيف عبر محور العظمة.</li>
+              <li><strong>المائل (Oblique):</strong> كسر بزاوية عبر العظمة.</li>
+              <li><strong>الحلزوني (Spiral):</strong> ناتج عن قوة التواء — معقد لأنه بيخرب أجهزة هافرس على مستويات عمودية متعددة.</li>
+              <li><strong>المتفتت (Comminuted):</strong> العظم بيتكسر لأكثر من قطعتين.</li>
+              <li><strong>المقطعي (Segmental):</strong> كسران على مستويين مختلفين يخلقان قطعة مفصولة بينهما.</li>
+              <li><strong>العصا الخضراء (Greenstick):</strong> كسر غير مكتمل — جهة وحدة من القشرة بتنكسر؛ شائع عند الأطفال.</li>
+              <li><strong>القلعي (Avulsion):</strong> قطعة عظمية بتنخلع عند مكان ارتباط وتر أو رباط.</li>
+              <li><strong>المنحشر (Impacted):</strong> أطراف العظم بتندفع جوا بعضها بسبب ضغط طولي.</li>
+              <li><strong>الانبعاجي (Torus/Buckle):</strong> القشرة بتنبعج بدون ما تنكسر كامل — بسبب ضغط طولي.</li>
+              <li><strong>الطولي (Linear):</strong> شرخ بيمتد بالطول على محور العظمة بدون ما يقطعها.</li>
+            </ul>
+
+            <h3>3. التصنيف حسب الإزاحة</h3>
+            <ul>
+              <li><strong>غير منزاح (Non-displaced):</strong> قطع العظم بتضل في مكانها الطبيعي.</li>
+              <li><strong>انتقال موازي (Translation):</strong> حركة جانبية لأطراف العظم.</li>
+              <li><strong>زاوية (Angulation):</strong> ميلان قطعة العظم بزاوية.</li>
+              <li><strong>تباعد (Distraction):</strong> قطع العظم بتتباعد وبتسيب فراغ بينها.</li>
+              <li><strong>ركوب فوق بعض (Overriding):</strong> قطع العظم بتركب فوق بعضها مؤدية لقصر الطرف.</li>
+            </ul>
+
+            <div class="callout">💡 لؤلؤة سريرية: "اربطوا دايماً شكل الكسر مع وظيفة المريض. الكسر المتفتت أو المنزاح بيعطي إشارة على ضرر هائل في الأنسجة الرخوة وفقدان الثبات — وهاد بيفرض منع تحميل الوزن تماماً في المراحل الأولى من الشفاء."</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── SECTION 4 ── -->
+    <article class="section-card" id="section-4">
+      <div class="sec-header">
+        <div class="sec-num">04</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 4 — Fracture Rehabilitation</div>
+          <div class="sec-title">PT Management of Fractures: The Clinical Journey</div>
+          <div class="sec-title-ar">دور العلاج الطبيعي في الكسور: الرحلة السريرية</div>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s4')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s4')">العربية</button>
+        </div>
+
+        <!-- EN -->
+        <div class="content-pane active" id="s4-en">
+          <div class="subsection-image-wrap">
+            <img src="section-4-image.jpeg" alt="PT Management of Fractures" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>1. The Acute Phase: Protection, Stabilization &amp; Survival</h3>
+            <p>In the immediate aftermath of a fracture, our primary goal is to respect tissue healing while preventing the devastating complications of immobilization. We use the <strong>PRICE principle</strong>:</p>
+            <div class="highlight-grid">
+              <div class="highlight-card"><div class="hc-icon">🛡️</div><div class="hc-title">Protect</div><div class="hc-desc">Shield the fracture site using casts, splints, or braces to maintain alignment.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🛌</div><div class="hc-title">Rest</div><div class="hc-desc">Avoid structural loading on the healing bone during the initial inflammatory stage.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🧊</div><div class="hc-title">Ice</div><div class="hc-desc">Apply cryotherapy to control local metabolic rate and reduce acute pain.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🩹</div><div class="hc-title">Compress &amp; Elevate</div><div class="hc-desc">Limit edema and facilitate venous/lymphatic drainage above heart level.</div></div>
+            </div>
+
+            <div class="callout">⚠️ The Hospitalization Trap: Every single week a patient spends immobile in a hospital bed results in a <strong>1% loss of total muscle mass</strong>. We must immediately initiate Isometric Exercises — they recruit new muscle fibers without moving the fracture site.</div>
+
+            <h3>2. The Sub-Acute Phase: Building on the Foundation</h3>
+            <p>Once the acute inflammatory phase subsides, we transition from pure protection to progressive mechanical loading. Key rule: <strong>Where there is a surgical incision, there is profound muscle weakness.</strong> We must explicitly target those specific muscle groups.</p>
+            <p>The <strong>Isotonic Transition</strong>: After recruiting new fibers via isometrics, we introduce Concentric and Eccentric exercises to structurally strengthen those fibers through their available range of motion.</p>
+
+            <h3>3. The Definitive Rehabilitation Phase: Functional Restitution</h3>
+            <ul>
+              <li><strong>Progressive Loading &amp; Wolff's Law:</strong> Gradually transitioning from non-weight bearing to full weight bearing to densify the newly formed bone.</li>
+              <li><strong>Arthrokinematic Restoration:</strong> Aggressive joint mobilization to break down arthrofibrosis caused by immobilization.</li>
+              <li><strong>Proprioceptive Retraining:</strong> Re-educating balance, neuromuscular control, and correcting compensatory gait deviations.</li>
+            </ul>
+
+            <div class="welcome-box">
+              <h3>The Most Powerful Tool in Our Arsenal</h3>
+              <p>In the final phase, we transition to our most powerful therapeutic tool: <em>Patient Education</em>. We don't just instruct on crutch use — we empower the patient with joint protection strategies, risk identification, and nutritional guidance. Because only through deep understanding can a patient achieve a full, confident, and sustainable functional return.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="content-pane ar" id="s4-ar">
+          <div class="subsection-image-wrap">
+            <img src="section-4-image.jpeg" alt="التأهيل الطبيعي للكسور" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>1. المرحلة الحادة: الحماية، التثبيت، والنجاة</h3>
+            <p>في الفترة الأولى بعد الكسر، هدفنا الأساسي هو احترام مراحل شفاء النسيج ومنع المضاعفات الكارثية لقلة الحركة. بنستخدم مبدأ <strong>PRICE</strong>:</p>
+            <div class="highlight-grid">
+              <div class="highlight-card"><div class="hc-icon">🛡️</div><div class="hc-title">الحماية</div><div class="hc-desc">بنحمي منطقة الكسر بالجبس أو الجبائر للحفاظ على الاستقامة.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🛌</div><div class="hc-title">الراحة</div><div class="hc-desc">بنجنب تحميل أي جهد على العظمة في مرحلة الالتهاب الأولى.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🧊</div><div class="hc-title">الثلج</div><div class="hc-desc">العلاج بالتبريد للتحكم بالأيض الموضعي وتخفيف الألم الحاد.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🩹</div><div class="hc-title">الضغط والرفع</div><div class="hc-desc">نحد من الوذمة ونسهل التصريف الوريدي والليمفاوي.</div></div>
+            </div>
+
+            <div class="callout">⚠️ فخ التنويم: كل أسبوع بيقضيه المريض من غير حركة بيخسر فيه <strong>1% من كتلة عضلاته الكلية</strong>. لازم نبدأ فوراً بتمارين الأيزومترك — بتجند ألياف عضلية جديدة بدون ما نحرك منطقة الكسر.</div>
+
+            <h3>2. مرحلة ما بعد الحادة: البناء على الأساس</h3>
+            <p>بعد ما تخف مرحلة الالتهاب، بننتقل من الحماية البحتة للتحميل التدريجي. القاعدة الذهبية: <strong>وين ما في شق جراحي، في ضعف عضلي شديد</strong> — لازم نستهدف تلك العضلات بالذات.</p>
+            <p><strong>الانتقال للأيزوتونك:</strong> بعد تجنيد الألياف بالأيزومترك، بندخل تمارين الانقباض المتحرك (Concentric &amp; Eccentric) لتقوية تلك الألياف عبر المدى الحركي المتاح.</p>
+
+            <h3>3. مرحلة التأهيل النهائي: استعادة الوظيفة الكاملة</h3>
+            <ul>
+              <li><strong>التحميل التدريجي وقانون وولف:</strong> من عدم تحميل الوزن للتحميل الكامل لتكثيف العظم الجديد.</li>
+              <li><strong>استعادة حركية المفصل:</strong> تحريك المفاصل بشكل قوي لكسر التيبس الناتج عن التثبيت.</li>
+              <li><strong>إعادة تدريب الاستقبال الحسي:</strong> إعادة تدريب التوازن والتحكم العصبي العضلي وتصحيح المشية.</li>
+            </ul>
+
+            <div class="welcome-box">
+              <h3>أقوى أداة في ترسانتنا</h3>
+              <p>في المرحلة النهائية، بننتقل لأقوى أداة علاجية: <em>تعليم وتوعية المريض</em>. مش بس نعلمه كيف يمشي بالعكازات — بنسلحه بالمعرفة واستراتيجيات حماية المفصل والاعتبارات الغذائية. لأنه فقط من خلال الفهم العميق، بيقدر المريض يوصل لرجوع وظيفي كامل، واثق، ومستدام.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── SECTION 5 ── -->
+    <article class="section-card" id="section-5">
+      <div class="sec-header">
+        <div class="sec-num">05</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 5 — Joint Trauma</div>
+          <div class="sec-title">Joint Dislocations &amp; Subluxations: The Loss of Congruency</div>
+          <div class="sec-title-ar">خلع المفاصل: فقدان التطابق المفصلي</div>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s5')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s5')">العربية</button>
+        </div>
+
+        <!-- EN -->
+        <div class="content-pane active" id="s5-en">
+          <div class="subsection-image-wrap">
+            <img src="section-5-image.jpeg" alt="Joint Dislocations" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>What is a Dislocation?</h3>
+            <p>A dislocation occurs when there is a <strong>complete disruption</strong> of a joint, causing the articulating bony surfaces to completely lose contact. If the loss of contact is partial, it is termed a <strong>Subluxation</strong>. A dislocation is always accompanied by severe trauma to the surrounding joint capsule, ligaments, tendons, and potentially nearby nerves and blood vessels.</p>
+
+            <h3>1. Shoulder Dislocation — The Price of Mobility</h3>
+            <p>The glenohumeral joint is the <strong>most commonly dislocated major joint</strong> in the human body. Because the shoulder prioritizes extreme mobility over structural stability (a large humeral head on a shallow glenoid fossa), it relies heavily on dynamic stabilizers.</p>
+            <ul>
+              <li><strong>Anterior Dislocation:</strong> Over 95% of cases — caused by forced abduction, extension, and external rotation.</li>
+              <li><strong>PT Reality:</strong> Even after closed reduction, the anterior capsule and labrum are torn (Bankart lesion), leaving profound anterior weakness. Immediate Isometric Exercises for the Rotator Cuff and Deltoid prevent the 1% weekly muscle drain while the sling is on.</li>
+              <li><strong>Sub-Acute:</strong> Transition to Isotonic Exercises targeting Rotator Cuff and Periscapular muscles to prevent recurrent dislocations.</li>
+            </ul>
+
+            <h3>2. Hip Dislocation — The High-Energy Trauma</h3>
+            <p>In stark contrast to the shoulder, the hip joint is inherently stable with a deep acetabulum and incredibly strong ligaments. A hip dislocation requires <strong>massive mechanical force</strong> — most commonly seen in dashboard injuries during motor vehicle accidents.</p>
+            <div class="callout">⚠️ Vascular Emergency: Hip dislocation can instantly sever the retinacular vessels feeding the femoral head, causing <strong>Avascular Necrosis (AVN)</strong>. Emergency reduction is mandatory to save the bone biology.</div>
+
+            <h3>3. Developmental Dysplasia of the Hip (DDH)</h3>
+            <p>DDH is a developmental condition where the acetabulum is too shallow, allowing the femoral head to slip out easily in infants. Early detection via <strong>Barlow and Ortolani tests</strong> is key. The Pavlik Harness holds the hip in flexion and abduction — triggering Wolff's Law to force the shallow socket to remodel, deepen, and grow stronger.</p>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="content-pane ar" id="s5-ar">
+          <div class="subsection-image-wrap">
+            <img src="section-5-image.jpeg" alt="خلع المفاصل" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>شو هو الخلع؟</h3>
+            <p>الخلع بيصير لما يكون في <strong>تخريب كامل</strong> في استمرارية المفصل بحيث الأسطح العظمية بتفقد الاتصال ببعض تماماً. لو كان فقدان الاتصال جزئي بنسميه <strong>تحرك جزئي (Subluxation)</strong>. الخلع دايماً بكون معاه تمزق وتخريب في كبسولة المفصل، الأربطة، الأوتار، وممكن الأعصاب والأوعية القريبة.</p>
+
+            <h3>1. خلع مفصل الكتف — ضريبة الحركة الواسعة</h3>
+            <p>مفصل الكتف هو <strong>أكثر مفصل رئيسي معرض للخلع</strong> في جسم الإنسان. لأنه بيفضل الحركة الواسعة على حساب الثبات الهيكلي، بيعتمد بشكل أساسي على المثبتات الديناميكية (العضلات).</p>
+            <ul>
+              <li><strong>الخلع الأمامي:</strong> فوق 95% من الحالات — بيصير بسبب الدفع للخارج والخلف.</li>
+              <li><strong>الواقع السريري:</strong> حتى بعد إرجاع المفصل، الكبسولة الأمامية والغضروف (Labrum) بيتمزعوا (Bankart lesion). الأيزومترك الفوري لعضلات الكفة المدورة والدالية يمنع نزيف الـ 1% أسبوعياً.</li>
+              <li><strong>الساب أكيوت:</strong> الانتقال للأيزوتونك لتقوية Rotator Cuff وعضلات الكتف ومنع الخلع من التكرار.</li>
+            </ul>
+
+            <h3>2. خلع مفصل الورك — إصابات القوة الهائلة</h3>
+            <p>على العكس من الكتف، الورك ثابت جداً بصحن عميق وأربطة قوية جداً. خلعه يحتاج <strong>قوة ميكانيكية هائلة</strong> — وبنشوفه عادة في حوادث السيارات (Dashboard injury).</p>
+            <div class="callout">⚠️ طوارئ وعائية: خلع الورك ممكن يقطع الأوعية المغذية لرأس الفخذ فوراً مسبباً <strong>موت العظم العقمي (AVN)</strong>. إرجاع المفصل في الطوارئ لازم يصير بسرعة لإنقاذ بيولوجيا العظم.</div>
+
+            <h3>3. خلع الورك التطوري (DDH)</h3>
+            <p>الـ DDH حالة تطورية فيها تجويف الورك ضاحل وبيسمح لرأس الفخذ إنه يخلع بسهولة عند الرضع. الكشف المبكر بـ <strong>Barlow وOrtolani tests</strong> هو الأساس. جهاز Pavlik Harness بيثبت الورك بالانثناء والتباعد — محفزاً قانون وولف لإجبار التجويف على التعمق والتقوية مع النمو.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── SECTION 6 ── -->
+    <article class="section-card" id="section-6">
+      <div class="sec-header">
+        <div class="sec-num">06</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 6 — Treatment Pathway</div>
+          <div class="sec-title">The Orthopedic Treatment Pyramid: Roadmap to Recovery</div>
+          <div class="sec-title-ar">هرم علاج العظام: خارطة الطريق للتعافي</div>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s6')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s6')">العربية</button>
+        </div>
+
+        <!-- EN -->
+        <div class="content-pane active" id="s6-en">
+          <div class="subsection-image-wrap">
+            <img src="section-6-image.jpeg" alt="Orthopedic Treatment Pyramid" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <p>Orthopedic management follows a structured, sequential pathway conceptualized as a <strong>three-level pyramid</strong>:</p>
+
+            <h3>Level 1 — Reduction: Restoring Alignment</h3>
+            <p>The foundation of orthopedic care is <strong>Reduction</strong> — the anatomical repositioning of a fractured bone or dislocated joint when mal-alignment exists. A successful reduction is achieved by applying a counter-force, reverse to the initial trauma force, based on the mechanism of injury.</p>
+
+            <h3>Level 2 — Maintenance of Reduction: Stabilization &amp; Surgical Interventions</h3>
+            <p>Once alignment is restored, it must be maintained. Not all cases require rigid fixation — a simple shoulder dislocation needs only a sling, not surgery. The method depends on fracture type, patient stability, and mechanism of injury.</p>
+
+            <p><strong>A. Conservative Methods (Non-Surgical):</strong> Splints, slings, slabs, or a full Plaster of Paris (POP) cast.</p>
+            <p><strong>B. Surgical Fixation:</strong></p>
+            <ul>
+              <li><strong>External Fixation (Ex-Fix):</strong> Hardware applied outside the body. Preferred in emergencies or open fractures — quick to apply, allows soft tissue management. Types include: <em>Uniaxial Fixator</em> (single-plane), <em>Ilizarov Apparatus</em> (multi-ring, used for bone lengthening &amp; reconstruction), and <em>TSF (Taylor Spatial Frame)</em> — a computer-guided hexagonal frame for precise limb reconstruction.</li>
+              <li><strong>Internal Fixation (In-Fix):</strong> Hardware implanted directly onto the bone. Includes Screws (cortical, cancellous, locking), Plates &amp; Screws (DCP, locking, bridging), Nails (intramedullary, Gamma Nail), and Joint Replacements (THR, TKR).</li>
+              <li><strong>Bone Grafting:</strong> Transplanting bone tissue to bridge large gaps. Autograft (from the patient's own iliac crest) or Allograft/Synthetic (donor/lab-made).</li>
+            </ul>
+
+            <h3>Level 3 — Rehabilitation: Restoring Function</h3>
+            <p>Led by the physical therapy team, this phase focuses on reversing arthrofibrosis and rebuilding dynamic stability. We initiate <strong>Isometric Exercises</strong> for neuromuscular recruitment to prevent the 1% weekly muscle drain, then transition to <strong>Isotonic Exercises</strong> for structural strengthening. The peak of the pyramid is complete functional restoration — powered by our most powerful tool: <em>Patient Education</em>.</p>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="content-pane ar" id="s6-ar">
+          <div class="subsection-image-wrap">
+            <img src="section-6-image.jpeg" alt="هرم علاج العظام" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <p>التعامل مع حالات العظام بيمشي في مسار منظم ومتسلسل على شكل <strong>هرم من ثلاثة مستويات</strong>:</p>
+
+            <h3>المستوى الأول — الإرجاع (Reduction): استعادة الاستقامة</h3>
+            <p>أساس رعاية العظام هو <strong>الإرجاع (Reduction)</strong> — إعادة ترتيب العظم المكسور أو المفصل المخلوع لمكانه التشريحي الصحيح. بننجح بتسليط قوة معاكسة للقوة اللي سببت الإصابة، بناءً على تحليل آلية الإصابة.</p>
+
+            <h3>المستوى الثاني — الحفاظ على الإرجاع: التثبيت والتدخلات الجراحية</h3>
+            <p>بعد استعادة الاستقامة لازم نحافظ عليها. مش كل الحالات بتحتاج تثبيت صلب — خلع الكتف البسيط بيحتاج بس حمالة، مش جراحة. الاختيار بيعتمد على نوع الكسر وحالة المريض.</p>
+
+            <p><strong>أ. الطرق التحفظية (غير جراحية):</strong> جبائر، حمالات، أو جبس كامل (POP).</p>
+            <p><strong>ب. التثبيت الجراحي:</strong></p>
+            <ul>
+              <li><strong>التثبيت الخارجي (Ex-Fix):</strong> معدات التثبيت تُحط لبرّا الجسم. مفضل في الطوارئ والكسور المفتوحة. أنواعه: <em>اليوني أكزيال</em> (اتجاه واحد)، <em>الليزاروف</em> (متعدد الحلقات — لتطويل العظام وإعادة بنائها)، و<em>TSF (Taylor Spatial Frame)</em> — جهاز هيكسجونال مدعوم بالكمبيوتر لإعادة بناء الأطراف.</li>
+              <li><strong>التثبيت الداخلي (In-Fix):</strong> زراعة معدات مباشرة على العظمة. يشمل براغي (قشرية، إسفنجية، مقفلة)، صفائح وبراغي (DCP، مقفلة، تجسير)، مسامير نخاعية (وجاما نيل)، واستبدال المفاصل (THR، TKR).</li>
+              <li><strong>رقع العظم (Bone Graft):</strong> نقل نسيج عظمي لسد الفراغات الكبيرة. إما من المريض نفسه (Autograft من الإلياك كراست) أو من مصدر خارجي (Allograft/Synthetic).</li>
+            </ul>
+
+            <h3>المستوى الثالث — التأهيل: استعادة الوظيفة الكاملة</h3>
+            <p>بيقوده فريق العلاج الطبيعي ويركّز على كسر التيبس وإعادة بناء الثبات. نبدأ بـ <strong>الأيزومترك</strong> للتجنيد العصبي العضلي ومنع نزيف الـ 1%، ثم ننتقل للـ <strong>الأيزوتونك</strong> للتقوية الهيكلية. قمة الهرم هي الاستعادة الكاملة للوظيفة — والمفتاح هو <em>تعليم المريض وتوعيته</em>.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── SECTION 7 ── -->
+    <article class="section-card" id="section-7">
+      <div class="sec-header">
+        <div class="sec-num">07</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 7 — Lower Extremity</div>
+          <div class="sec-title">Common Fractures of the Lower Extremity &amp; Pelvic Girdle</div>
+          <div class="sec-title-ar">الكسور الشائعة في الأطراف السفلية وحزام الحوض</div>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s7')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s7')">العربية</button>
+        </div>
+
+        <!-- EN -->
+        <div class="content-pane active" id="s7-en">
+          <div class="subsection-image-wrap">
+            <img src="Section-7-image.jpeg" alt="Lower Extremity Fractures" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>1. Proximal Femur — Neck of Femur Fractures</h3>
+            <ul>
+              <li><strong>Intra-Articular</strong> (Subcapital/Transcervical): fracture line inside the joint capsule — high AVN risk.</li>
+              <li><strong>Extra-Articular</strong> (Intertrochanteric): outside the capsule — better blood supply.</li>
+            </ul>
+
+            <h3>2. Femoral Shaft — The Geometry of Injury</h3>
+            <p>High-energy fractures; patterns include spiral, oblique, transverse, segmental, and the <strong>Butterfly Fracture</strong> (triangular fragment from combined bending + compression). Most require rigid internal fixation (intramedullary nails or plates).</p>
+
+            <h3>3. Distal Femur — Condylar &amp; Supracondylar Fractures</h3>
+            <p>Involve the articular surface near the knee — require highly stable fixation with specialized implants.</p>
+
+            <h3>4. Tibia &amp; Fibula — The Most Common Long Bone Fracture</h3>
+            <ul>
+              <li><strong>Tibia Plateau:</strong> Serious intra-articular injury — almost always requires ORIF to preserve the joint surface.</li>
+              <li><strong>Tibia Shaft:</strong> Stable + aligned → conservative (POP); Displaced/segmental/transverse → ORIF with intramedullary nail.</li>
+            </ul>
+
+            <h3>5. Specialized Fractures: Pilon &amp; Foot/Ankle</h3>
+            <ul>
+              <li><strong>Pilon Fracture:</strong> Distal tibia + fibula affecting the ankle — always requires anatomically precise ORIF.</li>
+              <li><strong>Calcaneus (Lover's) Fracture:</strong> One of the most debilitating — heel strike depends entirely on this bone.</li>
+              <li><strong>5th Metatarsal:</strong> Most common foot fracture — typically an avulsion; usually requires K-Wire fixation for 3 weeks.</li>
+            </ul>
+
+            <h3>6. Neurovascular Integrity — The Primary Assessment</h3>
+            <p>Lower limb has inherently lower vascularity than upper limb → healing is significantly slower. It compensates through osteoblast ossification and Wolff's Law weight-bearing stimulation.</p>
+            <div class="callout">⚠️ Sciatic Nerve Risk: A displaced femoral shaft fracture or acetabular fracture/hip dislocation almost always involves Sciatic Nerve injury. Test: ask for Dorsiflexion (Tibialis Anterior). Injury = Drop Foot + Dynamic Knee Instability.</div>
+
+            <div class="highlight-grid">
+              <div class="highlight-card"><div class="hc-icon">🦵</div><div class="hc-title">Scenario 1 — Sciatic</div><div class="hc-desc">Shaft fracture + Drop Foot + Dynamic Knee Instability → AFO + KAFO.</div></div>
+              <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">Scenario 2 — Superficial Peroneal</div><div class="hc-desc">Incomplete Drop Foot with preserved Eversion + Tibia fracture.</div></div>
+              <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">Scenario 3 — Deep Peroneal</div><div class="hc-desc">Complete Drop Foot + sensory loss between toes 1–2 + Tibia fracture.</div></div>
+              <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">Scenario 4 — Common Peroneal</div><div class="hc-desc">Complete Drop Foot + loss of all foot/toe extension + lateral leg sensory loss.</div></div>
+            </div>
+
+            <h3>7. The Femoral Nerve</h3>
+            <p>(L2–L4) innervates the anterior thigh. 90% of injuries are Neuropraxia (temporary block, no structural damage) — well-protected between soft tissue layers.</p>
+
+            <h3>8. Pelvic Girdle — Life-Threatening Injuries</h3>
+            <p>Pelvic fractures risk <strong>2–3 L of fatal internal hemorrhage → Hypovolemic Shock</strong>. Immediate urethral catheter mandatory. Open Book Fracture managed with a pelvic belt (if displacement &lt; 2 cm) or surgical fixation. Force direction: AP force → Open Book; Lateral compression → SI Joint.</p>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="content-pane ar" id="s7-ar">
+          <div class="subsection-image-wrap">
+            <img src="Section-7-image.jpeg" alt="كسور الأطراف السفلية" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>1. أعلى عظمة الفخذ — كسور عنق الفخذ</h3>
+            <ul>
+              <li><strong>داخل المحفظة (Intra-Articular):</strong> خط الكسر جوا الكبسولة — خطر عالٍ للـ AVN.</li>
+              <li><strong>خارج المحفظة (Extra-Articular):</strong> برا الكبسولة — تروية دموية أفضل.</li>
+            </ul>
+
+            <h3>2. شافت الفخذ — هندسة الإصابة</h3>
+            <p>كسور عالية الطاقة؛ الأشكال: حلزوني، مائل، مستعرض، مقطعي، وكسر <strong>الفراشة (Butterfly)</strong> (قطعة مثلثية من دمج الانحناء والانضغاط). معظمها يحتاج تثبيتاً داخلياً صلباً.</p>
+
+            <h3>3. أسفل الفخذ — الكسور اللقمية وفوق اللقمية</h3>
+            <p>بتشمل السطح المفصلي قرب الركبة — بتحتاج تثبيتاً عالي الثبات بزراعات متخصصة.</p>
+
+            <h3>4. التيبيا والفيبيولا — أكثر عظمة طويلة تكسراً</h3>
+            <ul>
+              <li><strong>هضبة التيبيا:</strong> إصابة خطيرة داخل المفصل — دايماً تحتاج ORIF.</li>
+              <li><strong>شافت التيبيا:</strong> ثابت ومصطف → تحفظي (POP)؛ منزاح/مقطعي/مستعرض → ORIF بمسمار نخاعي.</li>
+            </ul>
+
+            <h3>5. كسور متخصصة: البيلون والقدم والكاحل</h3>
+            <ul>
+              <li><strong>كسر البيلون:</strong> أسفل التيبيا + الفيبيولا يأثر على الكاحل — دايماً محتاج ORIF دقيق.</li>
+              <li><strong>كسر الكالكينيس (Lover's):</strong> من أكثر الكسور سبباً للعجز — بداية المشية تعتمد كلياً على هاي العظمة.</li>
+              <li><strong>الميتاتارزال الخامس:</strong> أشهر كسور القدم — غالباً قلعي؛ بيحتاج K-Wire لـ 3 أسابيع.</li>
+            </ul>
+
+            <h3>6. سلامة الأعصاب والأوعية — التقييم الأول والأهم</h3>
+            <p>الطرف السفلي عنده تروية أقل من العلوي → الشفاء أبطأ. يعوّض بالـ Ossification وتحميل الوزن (قانون وولف).</p>
+            <div class="callout">⚠️ خطر السياتك نيرف: كسر شافت الفخذ المنزاح أو خلع الورك تقريباً دايماً معاه إصابة سياتك. الاختبار: الدورسيفلكشن (التبياليس أنتيريور). الإصابة = سقوط قدم + عدم ثبات ديناميكي في الركبة.</div>
+
+            <div class="highlight-grid">
+              <div class="highlight-card"><div class="hc-icon">🦵</div><div class="hc-title">سيناريو 1 — سياتك</div><div class="hc-desc">كسر شافت + سقوط قدم + عدم ثبات ركبة → AFO + KAFO.</div></div>
+              <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">سيناريو 2 — البروني السطحي</div><div class="hc-desc">سقوط قدم غير كامل مع حفاظ على الإيفرجشن + كسر تيبيا.</div></div>
+              <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">سيناريو 3 — البروني العميق</div><div class="hc-desc">سقوط قدم كامل + فقدان إحساس بين الإصبع 1 و2 + كسر تيبيا.</div></div>
+              <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">سيناريو 4 — البروني المشترك</div><div class="hc-desc">سقوط قدم كامل + فقدان مد كل الأصابع + فقدان إحساس جانبي.</div></div>
+            </div>
+
+            <h3>7. العصب الفخذي</h3>
+            <p>(L2–L4) بيغذي الجهة الأمامية للفخذ. 90% من إصاباته نيوروبراكسيا (توقف مؤقت بدون تلف هيكلي) — محمي بين طبقات الأنسجة الرخوة.</p>
+
+            <h3>8. حزام الحوض — إصابات مهددة للحياة</h3>
+            <p>كسور الحوض خطر <strong>نزيف داخلي مميت 2–3 لتر → صدمة نقص الحجم</strong>. قسطرة بولية فورية إجبارية. كسر الكتاب المفتوح: حزام حوض إذا الزحزحة &lt; 2 سم أو تثبيت جراحي. اتجاه القوة: أمامي-خلفي → كتاب مفتوح؛ ضغط جانبي → مفصل SI.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── SECTION 8 ── -->
+    <article class="section-card" id="section-8">
+      <div class="sec-header">
+        <div class="sec-num">08</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 8 — Upper Extremity</div>
+          <div class="sec-title">Common Fractures of the Upper Extremity &amp; Shoulder Girdle</div>
+          <div class="sec-title-ar">الكسور الشائعة في الأطراف العلوية وحزام الكتف</div>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s8')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s8')">العربية</button>
+        </div>
+
+        <!-- EN -->
+        <div class="content-pane active" id="s8-en">
+          <div class="subsection-image-wrap">
+            <img src="Section-8-image.jpeg" alt="Upper Extremity Fractures" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>1. Vascular Dynamics &amp; AVN Exceptions</h3>
+            <p>The upper extremity has inherently <strong>superior vascularity</strong> (non-weight-bearing + high ADL demand). However, two zones have retrograde/vulnerable blood flow with high AVN risk: the <strong>Scaphoid proximal pole</strong> and the <strong>Humeral Head anatomical neck</strong>. Primary mechanism across almost all upper limb fractures: <strong>FOOSH (Falling On an Outstretched Hand)</strong>.</p>
+
+            <h3>2. Neurovascular Overview</h3>
+            <p><strong>Brachial Plexus</strong> (C5–T1): Anterior compartment → Median, Ulnar, Musculocutaneous nerves. Posterior → Radial + Axillary nerves. Major artery: Subclavian → Axillary → Brachial → bifurcates at cubital fossa into Radial + Ulnar arteries.</p>
+
+            <h3>3. Clavicle Fractures</h3>
+            <ul>
+              <li><strong>Middle Third (80%+):</strong> Most common — thinnest, biomechanically weakest zone.</li>
+              <li><strong>Lateral Third (15%):</strong> Risk of CC ligament disruption near AC joint.</li>
+              <li><strong>Medial Third (rare but dangerous):</strong> Posterior displacement can damage the Subclavian artery → limb ischemia.</li>
+            </ul>
+            <p>Management: conservative (arm sling or Figure-of-8 brace). Use a <strong>Shoulder Immobilizer</strong> (chest band + humeral cuff) to free the elbow and wrist from secondary stiffness.</p>
+
+            <h3>4. Humerus Fractures &amp; the 3 Nerve Tests</h3>
+            <ul>
+              <li><strong>Proximal/Head:</strong> Comminuted intra-articular → Joint Replacement (Arthroplasty) preferred.</li>
+              <li><strong>Mid-Shaft:</strong> High Radial Nerve risk (spiral groove) → ORIF + functional wrist splint for Wrist Drop.</li>
+              <li><strong>Axillary Nerve (proximal):</strong> Deltoid paralysis.</li>
+            </ul>
+            <div class="highlight-grid">
+              <div class="highlight-card"><div class="hc-icon">🤌</div><div class="hc-title">"OK" Sign</div><div class="hc-desc">Thumb tip to index tip. Failure → Median Nerve injury → Ape Hand.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🖐️</div><div class="hc-title">Finger Abduction</div><div class="hc-desc">Spread fingers / oppose thumb to pinky. Failure → Ulnar Nerve → Claw Hand.</div></div>
+              <div class="highlight-card"><div class="hc-icon">👍</div><div class="hc-title">"Thumbs Up"</div><div class="hc-desc">Active thumb + wrist extension. Failure → Radial Nerve → Wrist Drop.</div></div>
+            </div>
+
+            <h3>5. Pediatric Elbow — CRITOL Timeline</h3>
+            <p>Secondary ossification centers appear in strict order (critical to avoid misdiagnosing growth plates as fractures):</p>
+            <ul>
+              <li><strong>C</strong>apitellum — 1–3 yrs &nbsp;|&nbsp; <strong>R</strong>adial Head — 3–5 yrs &nbsp;|&nbsp; <strong>I</strong>nternal Epicondyle — 5–7 yrs</li>
+              <li><strong>T</strong>rochlea — 7–9 yrs &nbsp;|&nbsp; <strong>O</strong>lecranon — 9–11 yrs &nbsp;|&nbsp; <strong>L</strong>ateral Epicondyle — 11–13 yrs</li>
+            </ul>
+
+            <h3>6. Forearm — Eponymous Fractures</h3>
+            <ul>
+              <li><strong>Galeazzi:</strong> Distal Radius fracture + DRUJ dislocation → ORIF.</li>
+              <li><strong>Monteggia:</strong> Proximal Ulna fracture + Radial Head dislocation → ORIF.</li>
+              <li><strong>Colles':</strong> Distal Radius (FOOSH) — Dorsal displacement → "Dinner Fork Deformity". Stable → Closed reduction + below-elbow cast; Unstable → K-Wires/plates.</li>
+            </ul>
+
+            <h3>7. Hand &amp; Wrist Fractures</h3>
+            <ul>
+              <li><strong>Smith's:</strong> Reverse Colles' — fall on flexed wrist → Volar displacement ("Garden Spade").</li>
+              <li><strong>Scaphoid:</strong> FOOSH — retrograde blood supply → high AVN/delayed union risk.</li>
+              <li><strong>Boxer's:</strong> 5th Metacarpal neck — punch with closed fist.</li>
+              <li><strong>Bennett's:</strong> 1st Metacarpal base oblique + subluxation — highly unstable → surgery.</li>
+              <li><strong>Rolando:</strong> Comminuted T/Y-shaped 1st Metacarpal base — worse than Bennett's.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="content-pane ar" id="s8-ar">
+          <div class="subsection-image-wrap">
+            <img src="Section-8-image.jpeg" alt="كسور الأطراف العلوية" class="subsection-image" />
+          </div>
+          <div class="prose">
+            <h3>1. ديناميكية الأوعية الدموية واستثناءات الـ AVN</h3>
+            <p>الطرف العلوي بيتميز بـ<strong>تروية دموية عالية</strong> (غير مثقل بالوزن + نشاط يومي مكثف). لكن في منطقتين بخطر عالٍ للـ AVN: <strong>القطب القريب من السكافويد</strong> و<strong>عنق رأس العضد التشريحي</strong>. الميكانيكية الأساسية لتقريباً كل كسور الطرف العلوي: <strong>FOOSH (الوقوع على إيد ممدودة)</strong>.</p>
+
+            <h3>2. نظرة عامة على الأعصاب والأوعية</h3>
+            <p><strong>الضفيرة العضدية</strong> (C5–T1): الأمامي → الميديان، الألنار، الماسكولوكوتينيس. الخلفي → الريديال + الأكزيلري. الشريان: Subclavian → Axillary → Brachial → يتفرع عند الكيوبيتال فوسا لـ Radial + Ulnar.</p>
+
+            <h3>3. كسور الترقوة</h3>
+            <ul>
+              <li><strong>الثلث الأوسط (80%+):</strong> الأكثر شيوعاً — الأنحف والأضعف بيوميكانيكياً.</li>
+              <li><strong>الثلث الجانبي (15%):</strong> خطر تمزق CC ligaments قرب مفصل AC.</li>
+              <li><strong>الثلث الميديالي (نادر لكن خطير):</strong> الزحزحة الخلفية ممكن تجرح الشريان تحت الترقوة → إسكيميا.</li>
+            </ul>
+            <p>التعامل: تحفظي (علاقة أو جبيرة رقم 8). استخدم <strong>مثبت الكتف</strong> (حزام صدر + هوك عضد) لإبقاء الكوع والرسغ أحرار وتجنب التيبس.</p>
+
+            <h3>4. كسور العضد والفحوصات الثلاث للأعصاب</h3>
+            <ul>
+              <li><strong>الرأس/القريب:</strong> مفتت داخل المفصل → تبديل المفصل (Arthroplasty) هو الأفضل.</li>
+              <li><strong>منتصف الشافت:</strong> خطر الريديال نيرف (القناة الحلزونية) → ORIF + سبلينت لـ Wrist Drop.</li>
+              <li><strong>الأكزيلري نيرف (القريب):</strong> شلل الدلتويد.</li>
+            </ul>
+            <div class="highlight-grid">
+              <div class="highlight-card"><div class="hc-icon">🤌</div><div class="hc-title">علامة "OK"</div><div class="hc-desc">رأس الإبهام برأس السبابة. فشل → الميديان مصاب → إيد القرد.</div></div>
+              <div class="highlight-card"><div class="hc-icon">🖐️</div><div class="hc-title">أبعاد الأصابع</div><div class="hc-desc">يباعد بين الأصابع أو يلمس المنصر بالإبهام. فشل → الألنار → مخلب.</div></div>
+              <div class="highlight-card"><div class="hc-icon">👍</div><div class="hc-title">علامة "لايك"</div><div class="hc-desc">يرفع الإبهام والرسغ. فشل → الريديال → سقوط الرسغ.</div></div>
+            </div>
+
+            <h3>5. كوع الأطفال — جدول CRITOL</h3>
+            <p>مراكز التعظم الثانوية بتظهر بترتيب صارم (حاسم لتجنب تشخيص مراكز النمو على أنها كسور):</p>
+            <ul>
+              <li><strong>C</strong>apitellum — 1–3 سنوات &nbsp;|&nbsp; <strong>R</strong>adial Head — 3–5 &nbsp;|&nbsp; <strong>I</strong>nternal Epicondyle — 5–7</li>
+              <li><strong>T</strong>rochlea — 7–9 &nbsp;|&nbsp; <strong>O</strong>lecranon — 9–11 &nbsp;|&nbsp; <strong>L</strong>ateral Epicondyle — 11–13</li>
+            </ul>
+
+            <h3>6. كسور الساعد — الإصابات المشهورة</h3>
+            <ul>
+              <li><strong>جاليابازي:</strong> كسر الريديس السفلي + خلع DRUJ → ORIF.</li>
+              <li><strong>مونتيجيا:</strong> كسر الالنا العلوي + خلع رأس الريديس → ORIF.</li>
+              <li><strong>كوليس':</strong> الريديس السفلي (FOOSH) — زحزحة خلفية → "شوكة الطعام". ثابت → إرجاع مغلق + جبس؛ غير مستقر → K-Wires/صفائح.</li>
+            </ul>
+
+            <h3>7. كسور اليد والرسغ</h3>
+            <ul>
+              <li><strong>سميث:</strong> عكس كوليس — وقعة على رسغ مثني → زحزحة أمامية ("مجرفة الحديقة").</li>
+              <li><strong>السكافويد:</strong> FOOSH — تروية رجعية → خطر عالٍ للـ AVN وتأخر الالتئام.</li>
+              <li><strong>بوكسر:</strong> عنق الميتاكاربل الخامس — لكمة بقبضة مغلقة.</li>
+              <li><strong>بينيت:</strong> قاعدة الميتاكاربل الأول مع خلع جزئي — غير مستقر → جراحة.</li>
+              <li><strong>رونالدو:</strong> مفتت T/Y في قاعدة الميتاكاربل الأول — أسوأ من بينيت.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════ SECTION 9 ══════════════════ -->
+    <article class="section-card" id="section-9">
+      <div class="sec-header">
+        <div class="sec-num">09</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 9</div>
+          <div class="sec-title">Spinal Fractures &amp; Biomechanical Alignment</div>
+        </div>
+      </div>
+      <div class="sec-image-wrap">
+        <img src="Section-9-image.jpeg" alt="Spinal Fractures" class="sec-image" />
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s9')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s9')">العربية</button>
+        </div>
+
+        <div class="content-pane active" id="s9-en">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. Functional Anatomy of a Vertebra</h3>
+              <p>Every vertebra is composed of three primary functional zones:</p>
+              <ul>
+                <li><strong>Vertebral Body (Anterior):</strong> The primary weight-bearing pillar responsible for vertical shock absorption and maintaining structural spinal alignment.</li>
+                <li><strong>Spinal Canal (Central):</strong> The protected bony conduit through which the spinal cord passes.</li>
+                <li><strong>The Seven Processes (Posterior/Lateral):</strong> One spinous process, two transverse processes, and four articular processes — serving as mechanical levers and insertion zones for spinal muscles and ligaments.</li>
+              </ul>
+
+              <h3>2. Anatomical Site &amp; Neurological Risk Rules</h3>
+              <ul>
+                <li><strong>Isolated Process Fractures (Low Risk):</strong> If the fracture is isolated to the transverse or spinous processes, there is no structural danger. The patient will experience severe localized pain and muscle guarding, but the spine remains stable and neurologically unaffected.</li>
+                <li><strong>Vertebral Body Fractures (High Risk):</strong> If the fracture involves the vertebral body, we must instantly analyze the direction and nature of the mechanical force to determine stability.</li>
+              </ul>
+
+              <h3>3. Fracture Patterns by Force Direction</h3>
+              <ul>
+                <li><strong>Compression Fracture:</strong> Caused by hyper-flexion or axial loading, collapsing the anterior column into a wedge shape. If stable, treated conservatively with rigid bracing and progressive mobilization.</li>
+                <li><strong>Burst Fracture:</strong> Severe axial compression causing the vertebral body to crush in multiple directions — high risk of retropulsion where bony fragments move backward into the spinal canal, threatening the spinal cord.</li>
+                <li><strong>Lateral/Rotation Forces:</strong> Causes severe asymmetrical structural damage mandating immediate surgical spinal reduction, as it induces complete malalignment of the entire spinal column.</li>
+              </ul>
+
+              <h3>4. Postural Deformities via Wedge Geometry</h3>
+              <ul>
+                <li><strong>Lateral Wedge:</strong> Asymmetric collapse to one side triggers structural <strong>Scoliosis</strong> (lateral curvature).</li>
+                <li><strong>Anterior Wedge:</strong> Collapse of the front part causes exaggerated posterior curve → <strong>Kyphosis</strong>.</li>
+                <li><strong>Posterior Wedge:</strong> (Less common) collapse of the back can lead to a reversal or flattening of <strong>Lordosis</strong> depending on the spinal level.</li>
+              </ul>
+
+              <h3>5. Advanced Physical Therapy Management</h3>
+              <div class="callout">Spinal malalignment never stays isolated — it creates a domino effect down the entire kinetic chain, altering pelvic tilt, femoral mechanics, and ultimately the patient's entire gait cycle.</div>
+              <ul>
+                <li><strong>Early Phase:</strong> Pain management, core stabilization, and maintaining safe kinetic chain mobility within protected ranges.</li>
+                <li><strong>Functional Phase:</strong> Intensive gait training, postural correction exercises, and balance retraining to restore normal biomechanics from the pelvis to the lower extremities.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-pane ar" id="s9-ar">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. التشريح الوظيفي للفقرة</h3>
+              <p>الفقرة بتتكون من ثلاثة أجزاء رئيسية:</p>
+              <ul>
+                <li><strong>جسم الفقرة (Vertebral Body):</strong> الجزء الأمامي — أساس تحمل الوزن وامتصاص الصدمات والحفاظ على ترتيب العمود الفقري.</li>
+                <li><strong>القناة الشوكية (Spinal Canal):</strong> المجرى العظمي المركزي لحماية الحبل الشوكي.</li>
+                <li><strong>النتوءات السبعة (Seven Processes):</strong> النتوء الشوكي، والنتوءات المستعرضة، والمفصلية — بيشتغلوا كروافع ميكانيكية ومكان لارتباط العضلات والأربطة.</li>
+              </ul>
+
+              <h3>2. قواعد تحديد الخطورة حسب مكان الكسر</h3>
+              <ul>
+                <li><strong>كسور النتوءات المعزولة (Low Risk):</strong> الكسر في النتوءات المستعرضة أو الشوكية فقط — ألم شديد وتشنج عضلي، لكن العمود الفقري يبقى مستقر ولا يتأثر الجهاز العصبي.</li>
+                <li><strong>كسور جسم الفقرة (High Risk):</strong> هنا الخطر الحقيقي — لازم فوراً نحدد اتجاه وقوة الضربة لتحديد مدى الاستقرار.</li>
+              </ul>
+
+              <h3>3. أنماط الكسور حسب اتجاه القوة</h3>
+              <ul>
+                <li><strong>الكسر الانضغاطي (Compression Fracture):</strong> ناتج عن ضغط عمودي أو ثني زائد — هبوط الجزء الأمامي. لو مستقر يُعالج تحفظياً بجبائر صلبة.</li>
+                <li><strong>الكسر الانفجاري (Burst Fracture):</strong> تفتت الفقرة في عدة اتجاهات — خطر ارتداد الشظايا للخلف داخل القناة الشوكية وضغطها على الحبل الشوكي.</li>
+                <li><strong>القوى الجانبية والدورانية:</strong> تسبب عدم استقرار شديد وحتماً تحتاج عملية إرجاع وتثبيت للعمود الفقري (Spinal Reduction).</li>
+              </ul>
+
+              <h3>4. التشوهات القوامية الناتجة عن شكل الوتد</h3>
+              <ul>
+                <li><strong>وتد جانبي:</strong> هبوط الفقرة من جهة واحدة ← <strong>سكوليوزس</strong> (انحناء جانبي).</li>
+                <li><strong>وتد أمامي:</strong> هبوط من قدام ← <strong>كيفوزس</strong> (الأتب/الاحدوداب).</li>
+                <li><strong>وتد خلفي:</strong> (أقل شيوعاً) هبوط من ورا ← تفلطح أو زيادة في <strong>لوردوزس</strong>.</li>
+              </ul>
+
+              <h3>5. دور التأهيل والعلاج الطبيعي المتقدم</h3>
+              <div class="callout">تأثير كسر السباين مش واقف مكانه — بيعمل تأثير دومينو على الحوض والفخذ والأطراف السفلية كلها، والنتيجة النهائية: الـ Gait (مشية المريض) حتخرب بالكامل!</div>
+              <ul>
+                <li><strong>المرحلة المبكرة:</strong> تخفيف الألم، تثبيت الكور، والحفاظ على الحركة ضمن النطاق الآمن.</li>
+                <li><strong>مرحلة الوظيفة:</strong> تمارين المشي المكثفة، تصحيح القوام، وإعادة التوازن لإرجاع الميكانيكا الحيوية الصحيحة للحوض والرجلين.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════ SECTION 10 ══════════════════ -->
+    <article class="section-card" id="section-10">
+      <div class="sec-header">
+        <div class="sec-num">10</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 10</div>
+          <div class="sec-title">X-Ray Interpretation: The ABCD Approach</div>
+        </div>
+      </div>
+      <div class="sec-image-wrap">
+        <img src="Section-10-image.jpeg" alt="X-Ray ABCD Interpretation" class="sec-image" />
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s10')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s10')">العربية</button>
+        </div>
+
+        <div class="content-pane active" id="s10-en">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. The Radiodensity Color Scale</h3>
+              <ul>
+                <li><strong>Air / Vacuum (Radio-lucent):</strong> X-rays pass through completely → film appears <strong>Black</strong>. Seen in lungs, intestines, inter-organ spaces.</li>
+                <li><strong>Soft Tissue &amp; Fluids:</strong> Moderate absorption → shades of <strong>Gray</strong>. Light gray = muscles/tendons; Dark gray = fluid accumulation or edema.</li>
+                <li><strong>Bone (Radio-opaque):</strong> Dense cortical structure blocks most radiation → appears <strong>Off-White</strong>.</li>
+                <li><strong>Metal (Highly Radio-opaque):</strong> Blocks radiation completely → <strong>Brilliant Stark White</strong>. Examples: internal fixation (In-Fix), pacemakers, prosthetic joints.</li>
+              </ul>
+
+              <h3>2. The Orthopedic Golden Rule of Imaging</h3>
+              <div class="callout">"One view is no view." A single radiograph flattens a 3D structure into 2D. A proper diagnostic assessment mandates a minimum of Two Orthogonal Views (AP, Lateral, Axillary, or Oblique).</div>
+
+              <h3>3. The Systematic ABCD Evaluation Protocol</h3>
+              <p><strong>A — Alignment (Anatomical Positioning)</strong></p>
+              <ul>
+                <li><strong>Spinal Column:</strong> In AP view, all vertebral bodies and spinous processes must align vertically. A lateral shift = onset of Scoliosis. Non-parallel endplates = intervertebral disc pathology.</li>
+                <li><strong>Knee Complex:</strong> Normal weight-bearing axis runs from the center of the femoral head through the center of the tibia. A disruption points to dislocation, subluxation, or ligamentous instability.</li>
+              </ul>
+              <p><strong>B — Bone (Cortical Continuity &amp; Density)</strong></p>
+              <ul>
+                <li><strong>Cortical Continuity:</strong> Any dark sharp line or interruption in the bone outline = fracture line.</li>
+                <li><strong>Hypodensity (Darker bone):</strong> Loss of calcium → Osteoporosis.</li>
+                <li><strong>Hyperdensity (Whiter/Sclerotic bone):</strong> Pathological hyper-calcification → Paget's Disease of Bone (abnormal disorganized bone remodeling).</li>
+              </ul>
+              <p><strong>C — Cartilage &amp; Joint Spaces</strong></p>
+              <ul>
+                <li><strong>Narrowed Joint Space:</strong> Progressive cartilage degradation → Osteoarthritis (OA), graded Grade 1–4 via Kellgren-Lawrence classification.</li>
+                <li><strong>Widened Joint Space:</strong> Joint distraction, severe ligamentous injury, or intra-articular Effusion.</li>
+                <li><strong>Subchondral Sclerosis:</strong> Brilliant white line beneath the joint space = localized inflammation and mechanical stress.</li>
+              </ul>
+              <p><strong>D — Deformity (Structural Angulations)</strong></p>
+              <ul>
+                <li><strong>Coxa Valga (&gt;135°):</strong> Increased neck-shaft angle → femur forced into external rotation, gait disruption, hip pain.</li>
+                <li><strong>Coxa Vara (&lt;120°):</strong> Decreased angle → internal rotation stress, abductor insufficiency, early joint wear.</li>
+                <li><strong>Genu Valgum ("Knock-Knees"):</strong> Knees deviate inward → mechanical stress on the lateral compartment.</li>
+                <li><strong>Genu Varum ("Bow-Legs"):</strong> Knees bow outward → loading on the medial compartment → accelerating medial osteoarthritis.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-pane ar" id="s10-ar">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. تدرج الألوان وحساب الكثافة الإشعاعية</h3>
+              <ul>
+                <li><strong>الهواء والفراغ (Radio-lucent):</strong> الأشعة تمر بالكامل ← الفيلم يظهر <strong>أسود فاحم</strong>. في الرئتين، الأمعاء، والفراغات بين الأعضاء.</li>
+                <li><strong>الأنسجة الرخوة والسوائل:</strong> امتصاص جزئي ← تدرجات <strong>الرمادي</strong>. رمادي فاتح = عضلات وأوتار؛ رمادي غامق = تورم أو سوائل زائدة.</li>
+                <li><strong>العظام (Radio-opaque):</strong> امتصاص عالي ← تظهر باللون <strong>الأبيض العادي</strong>.</li>
+                <li><strong>المعادن (Highly Radio-opaque):</strong> تمنع الأشعة كلياً ← <strong>أبيض ناصع لامع</strong>. مثل: In-Fix، أجهزة تنظيم القلب، المفاصل الصناعية.</li>
+              </ul>
+
+              <h3>2. القاعدة الذهبية في تصوير العظام</h3>
+              <div class="callout">"قراءة الأشعة من زاوية واحدة كأنك ما شفت شيء!" لازم على الأقل صورتين من زاويتين متعامدتين (AP + Lateral أو Oblique).</div>
+
+              <h3>3. بروتوكول القراءة المنهجي: ABCD</h3>
+              <p><strong>A — Alignment (الاصطفاف)</strong></p>
+              <ul>
+                <li><strong>العمود الفقري:</strong> في منظر AP، كل الفقرات لازم تكون مرصوصة عمودياً. فقرة منحرفة = بداية سكوليوزس. نهايات غير متوازية = مشكلة في الديسك.</li>
+                <li><strong>مفصل الركبة:</strong> الخط العمودي ينزل من مركز الفخذ على مركز الساق. أي خلل = خلع أو إصابة أربطة.</li>
+              </ul>
+              <p><strong>B — Bone (استمرارية العظم وكثافته)</strong></p>
+              <ul>
+                <li><strong>أي انقطاع في الخط الخارجي للعظمة = كسر.</strong></li>
+                <li><strong>لون أغمق من الطبيعي:</strong> نقص كالسيوم ← هشاشة العظام (Osteoporosis).</li>
+                <li><strong>لون أبيض ناصع وكثافة زائدة:</strong> تضخم مَرَضي ← مرض باجيت (Paget's Disease).</li>
+              </ul>
+              <p><strong>C — Cartilage (المساحات المفصلية)</strong></p>
+              <ul>
+                <li><strong>مسافة ضيقة:</strong> تآكل الغضاريف ← خشونة المفاصل (OA)، الدرجة 1-4.</li>
+                <li><strong>مسافة واسعة:</strong> إصابة قوية في الأربطة أو ارتشاح سوائل داخل المفصل.</li>
+                <li><strong>Subchondral Sclerosis:</strong> خط أبيض لامع تحت الغضروف = التهاب وضغط ميكانيكي.</li>
+              </ul>
+              <p><strong>D — Deformity (التشوهات الزاوية)</strong></p>
+              <ul>
+                <li><strong>كوكسافالجا (&gt;135°):</strong> الفخذ يلف للخارج ← مشاكل في المشية وآلام الورك.</li>
+                <li><strong>كوكسافارا (&lt;120°):</strong> الفخذ يلف للداخل ← ضعف عضلات الـ Abductors وعدم الاستقرار.</li>
+                <li><strong>جنو فالجس (Knock-Knees):</strong> الركبتان تنحرفان للداخل ← ضغط على الجزء الخارجي.</li>
+                <li><strong>جنو فاروس (Bow-Legs):</strong> الركبتان تنحرفان للخارج ← ضغط على الجزء الداخلي وتسريع خشونة الركبة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════ SECTION 11 ══════════════════ -->
+    <article class="section-card" id="section-11">
+      <div class="sec-header">
+        <div class="sec-num">11</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 11</div>
+          <div class="sec-title">Clinical Matrix for Orthopedic Diseases &amp; Pain Management</div>
+        </div>
+      </div>
+      <div class="sec-image-wrap">
+        <img src="Section-11-image.jpeg" alt="Clinical Matrix Orthopedic" class="sec-image" />
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s11')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s11')">العربية</button>
+        </div>
+
+        <div class="content-pane active" id="s11-en">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. The 3-Step Clinical Filtration Process</h3>
+              <p><strong>Step 1 — Identify the Involved Structure:</strong></p>
+              <ul>
+                <li><strong>Muscles &amp; Tendons:</strong> Pain during Active ROM and resisted isometric contractions.</li>
+                <li><strong>Joint Capsule &amp; Ligaments:</strong> Pain or restriction during Passive ROM.</li>
+                <li><strong>Intervertebral Discs:</strong> Identified via cluster tests (Slump test, SLR) and confirmed by MRI.</li>
+                <li><strong>Nerves:</strong> Recognized by numbness, tingling, dermatomal radiating pain, or visible deformities.</li>
+              </ul>
+              <p><strong>Step 2 — Determine the Pain Type:</strong></p>
+              <ul>
+                <li><strong>Inflammatory Pain:</strong> Acute phase — managed via protection and physiological offloading.</li>
+                <li><strong>Mechanical Pain:</strong> Movement-related — managed via exercises, stretching, and strengthening.</li>
+                <li><strong>Vascular Pain:</strong> Circulatory disorders (detailed in Internal Medicine).</li>
+              </ul>
+              <p><strong>Step 3 — Assess Pain Chronicity:</strong></p>
+              <ul>
+                <li><strong>Acute (&lt;72 hours):</strong> Cardinal signs: Swelling, Hotness, Redness, Severe Pain. Treatment: strictly anti-inflammatory.</li>
+                <li><strong>Subacute:</strong> Transitioning phase — mixed inflammatory + mechanical stimulus.</li>
+                <li><strong>Chronic (&gt;3 months):</strong> Purely mechanical — adaptive shortening, fibrotic changes, joint space narrowing.</li>
+              </ul>
+
+              <h3>2. Pain Modality Selection (Gate Control Theory)</h3>
+              <div class="highlight-grid">
+                <div class="highlight-card"><div class="hc-icon">🧊</div><div class="hc-title">Ice Pack</div><div class="hc-desc">Acute + Inflammatory + Superficial. Vasoconstriction, reduces swelling.</div></div>
+                <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">TENS</div><div class="hc-desc">Subacute + Mechanical (Superficial or Deep). Rapid pain gating via A-beta fibers.</div></div>
+                <div class="highlight-card"><div class="hc-icon">🔥</div><div class="hc-title">Hot Pack</div><div class="hc-desc">Chronic + Mechanical + Superficial. Increases tissue viscoelasticity and blood flow.</div></div>
+                <div class="highlight-card"><div class="hc-icon">🔊</div><div class="hc-title">Ultrasound</div><div class="hc-desc">Chronic + Mechanical + Deep. Breaks adhesions and remodels collagen.</div></div>
+              </div>
+
+              <h3>3. Comprehensive Orthopedic Diseases</h3>
+              <ul>
+                <li><strong>Muscle Hypotonia (Disuse Atrophy):</strong> Soft, weak muscle from prolonged immobilization. Managed via progressive strengthening and positional correction.</li>
+                <li><strong>Muscle Hypertonia — Spasm:</strong> Overuse → lactic acid accumulation locking actin/myosin cross-bridges. Managed via deep tissue release, heat, passive stretching.</li>
+                <li><strong>Muscle Guarding:</strong> Involuntary protective contraction after trauma. Treat the underlying injury first.</li>
+                <li><strong>Neurological Spasticity (UMNL):</strong> True spastic hypertonia — neuromuscular re-education and tone-modulating techniques.</li>
+                <li><strong>Adhesive Capsulitis (Frozen Shoulder):</strong> Inflammatory → fibrotic thickening of the joint capsule. Early: PRICE + gentle PROM. Chronic: deep ultrasound, Maitland mobilizations, terminal range stretching.</li>
+                <li><strong>Chondromalacia Patellae (Runner's Knee):</strong> Articular cartilage degeneration on the posterior patella due to increased Q-angle or weak VMO. Managed via VMO strengthening (CKC exercises), lateral retinaculum stretching, patellar taping.</li>
+                <li><strong>ACL Injury:</strong> Non-contact rupture from pivoting/hyperextension. Managed via intensive Hamstring strengthening (dynamic agonists to ACL) + proprioceptive training.</li>
+                <li><strong>PCL Injury (Dashboard Injury):</strong> Direct tibia impact → positive Sag Sign. Managed via aggressive Quadriceps strengthening (dynamic agonists to PCL).</li>
+                <li><strong>Osteoarthritis (OA):</strong> Articular cartilage breakdown, subchondral sclerosis, osteophyte formation. Managed via muscular strengthening for shock absorption, weight management, low-impact aerobics.</li>
+                <li><strong>Rheumatoid Arthritis (RA):</strong> Systemic autoimmune disease targeting synovial lining. Managed via joint protection and splinting during flares; progressive low-load strengthening during remission.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-pane ar" id="s11-ar">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. منظومة الفلترة السريرية الثلاثية</h3>
+              <p><strong>الخطوة الأولى — تحديد التركيب المتضرر:</strong></p>
+              <ul>
+                <li><strong>العضلات والأوتار:</strong> ألم مع الحركة الإيجابية (Active ROM) أو المقاومة الإيزومترية.</li>
+                <li><strong>المفاصل والأربطة:</strong> ألم أو قيد في الحركة السلبية (Passive ROM).</li>
+                <li><strong>الديسك:</strong> باختبارات خاصة (Slump test / SLR) ويُأكد بالـ MRI.</li>
+                <li><strong>الأعصاب:</strong> خدران، تنميل، ألم حارق في مسار العصب، أو تشوه قوامي.</li>
+              </ul>
+              <p><strong>الخطوة الثانية — تحديد نوع الألم:</strong></p>
+              <ul>
+                <li><strong>ألم التهابي:</strong> المرحلة الحادة — حماية وتقليل الحمل.</li>
+                <li><strong>ألم ميكانيكي:</strong> مرتبط بالحركة — تمارين واستطالات وتقوية.</li>
+                <li><strong>ألم وعائي:</strong> مشاكل الأوعية الدموية (تفاصيله في مادة الباطنة).</li>
+              </ul>
+              <p><strong>الخطوة الثالثة — تحديد مرحلة الألم زمنياً:</strong></p>
+              <ul>
+                <li><strong>الحادة (&lt;72 ساعة):</strong> علامات الالتهاب الأربع: تورم، سخونة، احمرار، ألم شديد. العلاج: مكافحة الالتهاب.</li>
+                <li><strong>تحت الحادة:</strong> مرحلة انتقالية — خليط التهابي وميكانيكي.</li>
+                <li><strong>المزمنة (&gt;3 أشهر):</strong> ميكانيكي بحت — قصر عضلات، تليف، تضيق مفصلي.</li>
+              </ul>
+
+              <h3>2. اختيار الجهاز العلاجي (نظرية البوابة)</h3>
+              <div class="highlight-grid">
+                <div class="highlight-card"><div class="hc-icon">🧊</div><div class="hc-title">قربة ثلج</div><div class="hc-desc">حاد + التهابي + سطحي. تضيق الأوعية وتخفيف التورم.</div></div>
+                <div class="highlight-card"><div class="hc-icon">⚡</div><div class="hc-title">TENS</div><div class="hc-desc">تحت حاد + ميكانيكي. إغلاق سريع لبوابة الألم.</div></div>
+                <div class="highlight-card"><div class="hc-icon">🔥</div><div class="hc-title">قربة سخنة</div><div class="hc-desc">مزمن + ميكانيكي + سطحي. زيادة الدم ومرونة النسيج.</div></div>
+                <div class="highlight-card"><div class="hc-icon">🔊</div><div class="hc-title">Ultrasound</div><div class="hc-desc">مزمن + ميكانيكي + عميق. تفكيك الالتصاقات وإعادة تشكيل الكولاجين.</div></div>
+              </div>
+
+              <h3>3. تفصيل الأمراض العظمية والإصابات</h3>
+              <ul>
+                <li><strong>ضمور العضلة (Hypotonia/Disuse Atrophy):</strong> عضلة طرية وضعيفة من عدم الاستخدام. علاجه تقوية تدريجية وتصحيح الوضعية.</li>
+                <li><strong>تشنج العضلة (Hypertonia/Spasm):</strong> إجهاد زائد ← تجمع حمض اللاكتيك بين الأكتين والمايوسين. علاجه فك الأنسجة، الحرارة، والاستطالة.</li>
+                <li><strong>الحماية العضلية (Guarding):</strong> انقباض تلقائي بعد التروما. علاجه معالجة الإصابة الأصلية أولاً.</li>
+                <li><strong>التشنج العصبي (Spasticity/UMNL):</strong> إعادة تأهيل عصبي ومشدات وظيفية.</li>
+                <li><strong>الكتف المتجمد (Adhesive Capsulitis):</strong> التهابي ثم تليف وانكماش الكبسولة. التهابي: PRICE + حركات لطيفة. مزمن: ألتراساوند عميق + تحريك مفاصل متقدم.</li>
+                <li><strong>تلين غضروف الصابونة (Chondromalacia Patellae):</strong> تآكل الغضروف خلف الصابونة بسبب ضعف VMO أو زيادة زاوية Q. علاجه تقوية VMO (CKC)، استطالة الأنسجة الجانبية، أشرطة لاصقة.</li>
+                <li><strong>إصابة ACL:</strong> تمزق حاد من دوران مفاجئ — تقوية مكثفة للهامسترينغ + تمارين الاتزان.</li>
+                <li><strong>إصابة PCL (إصابة التابلوه):</strong> ضربة أمامية للساق المثنية ← Sag Sign موجب — تقوية مطلقة للكوادز.</li>
+                <li><strong>خشونة المفاصل (OA):</strong> تآكل الغضاريف وتكون نتوءات عظمية — تقوية عضلية لامتصاص الصدمات، تخفيف الوزن، تمارين هوائية خفيفة.</li>
+                <li><strong>الروماتويد (RA):</strong> مرض مناعي يهاجم الغشاء الزلالي — جبائر التثبيت في التهيج، وتقوية خفيفة في الخمود.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════ SECTION 12 ══════════════════ -->
+    <article class="section-card" id="section-12">
+      <div class="sec-header">
+        <div class="sec-num">12</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 12</div>
+          <div class="sec-title">Advanced Spine Management &amp; Postural Deformities</div>
+        </div>
+      </div>
+      <div class="dual-image-wrap">
+        <img src="Section-12-first-image.jpeg" alt="Spine Management" class="sec-image" />
+        <img src="section-12-seconde-image.jpeg" alt="Postural Deformities" class="sec-image" />
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s12')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s12')">العربية</button>
+        </div>
+
+        <div class="content-pane active" id="s12-en">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. Spinal Anatomy &amp; the Intervertebral Disc</h3>
+              <p>The human spine is the structural core of the musculoskeletal system, composed of 33 stacked vertebrae. Wherever two vertebral structures meet, they form a joint enveloped by the <strong>Intervertebral Disc</strong>:</p>
+              <ul>
+                <li><strong>Nucleus Pulposus:</strong> Gelatinous central core — vital cushioning and hydro-mechanical shock absorption under axial loading.</li>
+                <li><strong>Annulus Fibrosus:</strong> Tough outer collagenous ring — structural strength, stability, and containment.</li>
+                <li><strong>Vertebral Endplates:</strong> Thin cartilage layers anchoring the disc to adjacent vertebrae and facilitating nutrient exchange.</li>
+              </ul>
+
+              <h3>2. Normal Spinal Curvatures &amp; Postural Pathology</h3>
+              <ul>
+                <li>Cervical (7 vertebrae) → normal: <strong>Lordosis</strong></li>
+                <li>Thoracic (12 vertebrae) → normal: <strong>Kyphosis</strong></li>
+                <li>Lumbar (5 vertebrae) → normal: <strong>Lordosis</strong></li>
+                <li>Sacrum &amp; Coccyx (11 fused vertebrae) → Exaggerated Kyphosis (no directional deformity — only mechanical pain)</li>
+              </ul>
+              <div class="callout">Over 90% of postural problems occur in the Lumbar and Cervical spine due to poor lifestyle habits — and because they are acquired, they can be fully managed through physical therapy.</div>
+              <p><strong>Delayed Symptoms Danger:</strong> The greatest challenge is the massive time lag between the onset of altered spinal mechanics and the appearance of pain. The body adapts and compensates silently, until mechanical overload triggers muscle fatigue or joint inflammation.</p>
+              <p><strong>Intervertebral Reaction Phenomenon:</strong> Loss of normal curvature in one segment automatically triggers a compensatory curve increase in the segment above it — keeping the head centered over the pelvis.</p>
+
+              <h3>3. Postural Assessment — The 3-View System</h3>
+              <ul>
+                <li><strong>Anterior View:</strong> Check Head (centered), Shoulder Line, Nipple Line, Umbilicus, ASIS (pelvis level), Greater Trochanters, Patellae, Feet.</li>
+                <li><strong>Lateral View (Plumb Line):</strong> Vertical line must pass through — Ear lobe, Acromion process, Spinal midline, Greater Trochanter, Knee midline, Lateral Malleolus.</li>
+                <li><strong>Posterior View:</strong> Equal ear/shoulder levels, equidistant scapulae, straight spinous processes, level PSIS, symmetrical gluteal creases and popliteal fossae.</li>
+              </ul>
+
+              <h3>4. The Golden Rule of Muscle Imbalance</h3>
+              <div class="callout">CRITICAL CLINICAL RULE: Never strengthen weak muscles before you thoroughly stretch the tight, shortened muscles. Stretching restores proper joint alignment first — strengthening afterward locks that normal position into place permanently.</div>
+
+              <h3>5. Specific Postural Deformities</h3>
+              <ul>
+                <li><strong>Thoracic Kyphosis &amp; Forward Head (Cobb Angle &gt;40°):</strong> Tight: Pectoralis Major &amp; Minor (stretch first). Weak: Trapezius, Rhomboids, Erector Spinae (strengthen after). Correct rounded shoulders via maximal external rotation exercises.</li>
+                <li><strong>Scoliosis (Cobb Angle &gt;10° = pathological):</strong> 10–40°: conservative PT. &gt;40–50°: surgical. Concave side = Tight (stretch). Convex side = Weak (strengthen). Clinical signs: drop shoulder + hip hike on the same side.</li>
+                <li><strong>Upper Cross Syndrome / Text Neck:</strong> Occiput-to-Wall Distance Test &gt;5 cm = confirmed. Tight: Suboccipitals, Upper Trapezius, Pectorals. Weak: Deep Cervical Flexors, Lower Scapular Stabilizers.</li>
+                <li><strong>Anterior Pelvic Tilt:</strong> Tight: Iliopsoas + Erector Spinae. Weak: Rectus Abdominis + Gluteus Maximus + Hamstrings.</li>
+                <li><strong>Posterior Pelvic Tilt:</strong> Tight: Hamstrings + Rectus Abdominis. Weak: Iliopsoas + Lumbar Extensors.</li>
+              </ul>
+
+              <h3>6. Foundations of Rehabilitation</h3>
+              <ul>
+                <li><strong>Core is the Core:</strong> "The core is the core of rehabilitation." Core stability must be established to maintain long-term postural alignment.</li>
+                <li><strong>Myofascial Chain Connection:</strong> The entire body is linked head-to-ankle by continuous fascial lines. Cervical pain may relate to ankle mobility issues.</li>
+                <li><strong>Functional vs. Structural Deformities:</strong> Functional (soft tissue) = fully correctable via PT. Structural (bony/congenital) = prevent complications; may require bracing or surgery.</li>
+                <li><strong>Discharge Protocol:</strong> Long-term success requires Postural Re-Education. Use Thoracic H-straps, posture belts, cervical collars, or lumbar splints for unobservant patients.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-pane ar" id="s12-ar">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. تشريح العمود الفقري والديسك الفقري</h3>
+              <p>العمود الفقري مكون من 33 فقرة. كل مكان يتقابل فيه فقرتين يكوّن مفصلاً تحميه كبسولة — وهي الديسك (Intervertebral Disc):</p>
+              <ul>
+                <li><strong>النيوكلاس (Nucleus Pulposus):</strong> الجزء الهلامي المركزي — وسادة لامتصاص الصدمات.</li>
+                <li><strong>الأنيولس (Annulus Fibrosus):</strong> الطبقة الخارجية القوية من ألياف الكولاجين.</li>
+                <li><strong>الإند بليت (Vertebral Endplates):</strong> طبقات غضروفية رقيقة تربط الديسك بالفقرات وتسهل تبادل الغذاء.</li>
+              </ul>
+
+              <h3>2. الانحناءات الطبيعية والتشوهات القوامية</h3>
+              <ul>
+                <li>العنقية (7 فقرات) → طبيعي: <strong>لوردوزس</strong></li>
+                <li>الصدرية (12 فقرة) → طبيعي: <strong>كيفوزس</strong></li>
+                <li>القطنية (5 فقرات) → طبيعي: <strong>لوردوزس</strong></li>
+                <li>الساكرم والكوكيكس (11 فقرة ملتحمة) → كيفوزس ثابت (مشاكلها ألم ميكانيكي لا تشوه حركي)</li>
+              </ul>
+              <div class="callout">90% من مشاكل القوام تصير في القطنية والعنقية بسبب عادات حياتية غلط — وطالما هي مكتسبة، يعني ممكن نعالجها تماماً بالعلاج الطبيعي.</div>
+              <p><strong>خطر تأخر الأعراض:</strong> المشكلة الكبرى هي الفجوة الزمنية بين بداية الخلل الميكانيكي وظهور الألم. العضلات تتكيف بصمت حتى يتراكم الإجهاد.</p>
+              <p><strong>ظاهرة رد الفعل التعويضي:</strong> فقدان أي انحناء يسبب تلقائياً زيادة في الكيرف اللي فوقه — لإبقاء الرأس في المنتصف.</p>
+
+              <h3>3. بروتوكول فحص القوام — منظومة الفيوز الثلاثة</h3>
+              <ul>
+                <li><strong>الأمامية:</strong> الرأس في المنتصف، مستوى الكتفين، الحلمتين، السرة، الـ ASIS، عظمة الفخذ، صابونة الركبة، القدمين.</li>
+                <li><strong>الجانبية (خط الشاقول):</strong> الخط يمر من — شحمة الأذن، مفصل الكتف، منتصف العمود الفقري، عظمة الفخذ الخارجية، منتصف الركبة، الكاحل الخارجي.</li>
+                <li><strong>الخلفية:</strong> الأذنان والكتفان على نفس المستوى، لوحي الكتف بنفس المسافة، النتوءات الشوكية في خط مستقيم، PSIS متساويان، طيات الجسم متماثلة.</li>
+              </ul>
+
+              <h3>4. القاعدة الذهبية لعلاج الخلل العضلي</h3>
+              <div class="callout">تحذير سريري حاسم: إياكِ تعملي تقوية للعضلات الضعيفة قبل الاستطالة الكاملة للعضلات المشدودة. الاستطالة أولاً ترجع المفصل لمكانه، والتقوية بعدين تثبت الوضع الصحيح.</div>
+
+              <h3>5. التشوهات القوامية المحددة</h3>
+              <ul>
+                <li><strong>الأحدب الصدري وForward Head (Cobb &gt;40°):</strong> مشدود: عضلات الصدر (Stretch أولاً). ضعيف: Trapezius وRhomboids (Strengthen بعدين).</li>
+                <li><strong>الجنف/السكوليوزس (Cobb &gt;10° = مرضي):</strong> 10-40° = علاج طبيعي. &gt;40-50° = جراحة. الجانب الداخلي = مشدود (Stretch). الخارجي = ضعيف (Strengthen). علامة: هبوط كتف + رفع حوض بنفس الجهة.</li>
+                <li><strong>Upper Cross Syndrome / رقبة التكست:</strong> اختبار Occiput-to-Wall &gt;5 سم = مؤكد. مشدود: Suboccipitals + Upper Trapezius + Pectorals. ضعيف: عضلات الرقبة الأمامية العميقة.</li>
+                <li><strong>ميلان الحوض الأمامي:</strong> مشدود: Iliopsoas + Erector Spinae. ضعيف: عضلات البطن + Gluteus Maximus + Hamstrings.</li>
+                <li><strong>ميلان الحوض الخلفي:</strong> مشدود: Hamstrings + عضلات البطن. ضعيف: Iliopsoas + مادّات الظهر القطنية.</li>
+              </ul>
+
+              <h3>6. جوهر التأهيل والختام</h3>
+              <ul>
+                <li><strong>قاعدة الكور:</strong> "The core is the core of rehabilitation" — ثبات عضلات البطن والظهر هو الأساس للحفاظ على القوام.</li>
+                <li><strong>سلسلة المايوفيشيال:</strong> الجسم مربوط من الرأس للكاحل بالفيشيا — وجع الرقبة قد يرتبط بمشاكل الكاحل.</li>
+                <li><strong>الفانكشنال مقابل الاستراكشرال:</strong> وظيفي = يُعالج بالعلاج الطبيعي. بنيوي = منع المضاعفات + جراحة عند الحاجة.</li>
+                <li><strong>بروتوكول الخروج:</strong> التوعية القوامية ضرورية. للمريض غير المنتبه: مشدات H-straps، أحزمة الظهر، أو كولار العنق.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════════════ SECTION 13 ══════════════════ -->
+    <article class="section-card" id="section-13">
+      <div class="sec-header">
+        <div class="sec-num">13</div>
+        <div class="sec-titles">
+          <div class="sec-label">Section 13</div>
+          <div class="sec-title">Clinical Gait Analysis &amp; Assistive Devices Prescription</div>
+        </div>
+      </div>
+      <div class="sec-image-wrap">
+        <img src="Section-13-image.jpeg" alt="Gait Analysis and Assistive Devices" class="sec-image" />
+      </div>
+      <div class="sec-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" onclick="switchLang(this,'en','s13')">English</button>
+          <button class="lang-tab" onclick="switchLang(this,'ar','s13')">العربية</button>
+        </div>
+
+        <div class="content-pane active" id="s13-en">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. Foundations of Clinical Gait Analysis</h3>
+              <p>A thorough gait analysis begins the exact moment the patient walks into the clinic — observe posture, dynamic balance, and reliance on assistive devices immediately.</p>
+              <p><strong>The Gait Cycle:</strong></p>
+              <ul>
+                <li><strong>Stance Phase (60%):</strong> One or both limbs in active weight-bearing contact with the ground.</li>
+                <li><strong>Swing Phase (40%):</strong> Limb cleared from the ground and moving forward.</li>
+                <li><strong>Step:</strong> Movement of a single lower extremity from one foot contact to the opposite foot contact.</li>
+                <li><strong>Stride:</strong> Two consecutive steps (same foot initial contact to next contact).</li>
+              </ul>
+              <p><strong>The 8 Phases of Normal Gait:</strong> Initial Contact (Heel Strike) → Loading Response (Foot Flat) → Mid-Stance → Terminal Stance (Heel-Off) → Pre-Swing (Toe-Off) → Initial Swing (Acceleration) → Mid-Swing → Terminal Swing (Deceleration).</p>
+              <p><strong>Pathological Gait Deviations:</strong></p>
+              <ul>
+                <li><strong>Steppage Gait (Foot Drop):</strong> Common Peroneal Nerve injury or fibular neck fracture → inability to dorsiflex → hip/knee hyper-flexion during swing to clear the foot.</li>
+                <li><strong>Stance Anomalies:</strong> Rooted in ankle joint dysfunction and weight-bearing constraints.</li>
+                <li><strong>Swing Anomalies:</strong> Controlled by hip and knee dynamics.</li>
+                <li><strong>Neurological Spastic Gait (UMN):</strong> Excessive spasticity → rigid muscle substitution pathways.</li>
+                <li><strong>Parkinsonian Gait:</strong> Rigid muscles, forward-stooped posture, festinating shuffling gait with alternating short/long steps.</li>
+              </ul>
+              <div class="callout">THE PRE-GAIT RULE: Never initiate dynamic gait training while a patient still presents with unmanaged joint stiffness, unhealed nerve injuries, or significant muscle weakness. For severe peripheral nerve injuries, suspend gait training for up to 6 months. Pre-gait requirements: Grade 5 muscle power, minimum 70° knee flexion.</div>
+              <p><strong>Bilateral Overload Phenomenon:</strong> Gait deviations are bilateral issues. Treating only the injured limb will cause the "healthy" limb to break down from compensatory overloading — always strengthen both limbs simultaneously.</p>
+
+              <h3>2. Assistive Device Selection Framework</h3>
+              <p>Device selection is determined by three clinical factors:</p>
+              <ul>
+                <li><strong>Patient Age:</strong> Elderly → Standard/Wheeled Walkers (maximum stability). Younger → Axillary/Forearm Crutches (faster mobility).</li>
+                <li><strong>Fracture Stability:</strong> Unstable/compound fractures requiring NWB → Axillary Crutches.</li>
+                <li><strong>Surgical Fixation:</strong> Internal fixation (In-fix) → Dynamic Walkers or Canes. External fixation (Ex-fix) → Wide Walkers or Crutches that bypass the frame.</li>
+              </ul>
+
+              <h3>3. Fitting Guidelines &amp; Gait Patterns</h3>
+              <ul>
+                <li><strong>Standard Walker:</strong> Adjust hand grips to Ulnar Styloid Process / Greater Trochanter → 20°–30° elbow flexion. Gait: Advance walker 30 cm → step injured limb 15 cm inside → step uninjured limb past it.</li>
+                <li><strong>Axillary Crutches:</strong> 2–3 finger-width axillary gap. Never bear weight on the axillary pads — only through the hands (prevents Brachial Plexus compression). Place crutch tips 15 cm anterior and 15 cm lateral from the pinky toe. Gait patterns: 3-Point (NWB), 2-Point (reciprocal/natural), 4-Point (paraparesis/maximum stability).</li>
+                <li><strong>Single-Axis Cane:</strong> Contralateral Rule — always hold in the hand opposite the injured limb. Top handle at the Greater Trochanter → 20°–30° elbow flexion. Gait: move cane + injured leg together, then uninjured leg follows.</li>
+                <li><strong>Wheelchair:</strong> Indicated for bilateral amputations, unstable bilateral fractures, or paraplegia. Prescribe specialized cushions for SCI; adjust rear axle position for amputees to prevent tipping.</li>
+              </ul>
+
+              <h3>4. Functional Mobility &amp; Stair Navigation</h3>
+              <ul>
+                <li><strong>Sit-to-Stand:</strong> Patient must never pull up on the assistive device — it will tip. Correct: slide to edge → hands on armrests → nose over toes → push up → stabilize → then grab device.</li>
+                <li><strong>The Golden Stair Rule: "Up with the Good, Down with the Bad."</strong></li>
+                <li><strong>Going Up:</strong> Uninjured (good) leg steps up first to power the lift → injured leg + device follow to the same step.</li>
+                <li><strong>Going Down:</strong> Device + injured (bad) leg step down first (controlled eccentric lowering) → uninjured leg follows down to the same step.</li>
+              </ul>
+
+              <h3>5. Common Clinical Errors to Avoid</h3>
+              <ul>
+                <li>Leaning on axillary pads → Brachial Plexus compression, nerve damage, tendonitis.</li>
+                <li>Incorrect device height → too tall: shoulder elevation + kyphosis. Too short: forward slouching.</li>
+                <li>Looking down at feet → shifts center of gravity forward → falls. Force the patient to look straight ahead.</li>
+                <li>Placing device too close to the body → compromises the base of support → falls.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-pane ar" id="s13-ar">
+          <div class="subsection">
+            <div class="prose">
+              <h3>1. أساسيات تحليل المشية السريري</h3>
+              <p>تقييم المشية يبدأ من أول لحظة يدخل فيها المريض العيادة — لاحظ فوراً القوام، التوازن، وهل يعتمد على أجهزة مساعدة.</p>
+              <p><strong>دورة المشي (Gait Cycle):</strong></p>
+              <ul>
+                <li><strong>مرحلة الارتكاز (Stance 60%):</strong> الرجل أو الرجلان ملامستان للأرض وتتحملان الوزن.</li>
+                <li><strong>مرحلة الأرجحة (Swing 40%):</strong> الرجل في الهواء تتحرك للأمام.</li>
+                <li><strong>الـ Step (الخطوة):</strong> حركة رجل واحدة من لحظة ملامسة لملامسة الرجل الأخرى.</li>
+                <li><strong>الـ Stride (المشية الكاملة):</strong> خطوتان متتاليتان بنفس القدم.</li>
+              </ul>
+              <p><strong>المراحل الثماني للمشية الطبيعية:</strong> Heel Strike → Foot Flat → Mid-Stance → Heel-Off → Toe-Off → Acceleration → Mid-Swing → Deceleration.</p>
+              <p><strong>انحرافات المشية الباثولوجية:</strong></p>
+              <ul>
+                <li><strong>مشية الـ Steppage (Foot Drop):</strong> إصابة العصب الشظوي أو كسر عنق الشظية ← عدم القدرة على Dorsiflexion ← رفع مبالغ للورك والركبة أثناء الأرجحة.</li>
+                <li><strong>مشاكل الارتكاز:</strong> مرتبطة بمشاكل الكاحل وتحمل الوزن.</li>
+                <li><strong>مشاكل الأرجحة:</strong> مرتبطة بميكانيكية الورك والركبة.</li>
+                <li><strong>المشية التشنجية العصبية (UMN):</strong> تيبس عضلي حاد ← حركات تعويضية متصلبة.</li>
+                <li><strong>مشية الباركنسون:</strong> تيبس كامل، قوام محني، خطوات سريعة صغيرة مع احتكاك (Shuffling)، وعدم تماثل في طول الخطوات.</li>
+              </ul>
+              <div class="callout">دستور سريري حاسم: ممنوع تبدأي تمارين المشي والمريض عنده تيبس مفاصل، إصابة عصبية غير مستقرة، أو ضعف عضلي شديد. في إصابات الأعصاب الشديدة، أوقف الـ Gait Training لمدة تصل 6 أشهر. شروط البدء: Grade 5 عضلي، وأدنى 70° فلكشن ركبة.</div>
+              <p><strong>ظاهرة التحميل الزائد الثنائية:</strong> مشاكل المشية ثنائية الجانب دائماً — لو عالجت الرجل المصابة فقط، الرجل السليمة ستنهار من الحمل الزائد. عالج الاثنتين معاً.</p>
+
+              <h3>2. الإطار السريري لاختيار الأجهزة المساعدة</h3>
+              <ul>
+                <li><strong>عمر المريض:</strong> كبار السن → مشايات عادية أو ذات عجلات. الشباب → عكازات إبطية أو أمامية.</li>
+                <li><strong>استقرار الكسر:</strong> كسور غير مستقرة (NWB) → عكازات إبطية.</li>
+                <li><strong>نوع التثبيت الجراحي:</strong> In-fix → مشاية ديناميكية أو عصا. Ex-fix → مشاية أو عكازات واسعة تتجاوز الجهاز الخارجي.</li>
+              </ul>
+
+              <h3>3. طرق الضبط والقياس وأنماط المشي</h3>
+              <ul>
+                <li><strong>المشاية القياسية:</strong> المقبض عند Ulnar Styloid / Greater Trochanter → 20°-30° فلكشن كوع. النمط: المشاية 30 سم للأمام → الرجل المصابة 15 سم داخل المشاية → الرجل السليمة تتجاوزها.</li>
+                <li><strong>العكازات الإبطية:</strong> فراغ 2-3 أصابع عند الإبط. ممنوع التحميل على الإبط — الوزن كله من اليدين فقط (لمنع ضغط الـ Brachial Plexus). العكاز 15 سم للأمام و15 سم للخارج من الإصبع الصغير. أنماط: 3-Point (NWB)، 2-Point (طبيعي)، 4-Point (شلل جزئي).</li>
+                <li><strong>العصا المفردة:</strong> قاعدة الجهة المعاكسة — دائماً في اليد المقابلة للرجل المصابة. المقبض عند Greater Trochanter → 20°-30° فلكشن. النمط: العصا + الرجل المصابة للأمام معاً، ثم الرجل السليمة تتبعها.</li>
+                <li><strong>الكرسي المتحرك:</strong> للبتر الثنائي، الكسور الثنائية غير المستقرة، وإصابات الحبل الشوكي. وسائد خاصة لمنع قرح الفراش في SCI؛ تعديل محور العجلات للخلف عند البتر.</li>
+              </ul>
+
+              <h3>4. الانتقالات الحركية والدرج</h3>
+              <ul>
+                <li><strong>القيام من الجلوس:</strong> ممنوع الشد على الأداة المساعدة — ستقلب. الصحيح: زحلق للطرف → إيدين على مساند الكرسي → الأنف فوق أصابع القدم → ادفع للأعلى → ثبت → ثم امسك الأداة.</li>
+                <li><strong>القاعدة الذهبية للدرج: "السليمة بتطلع للعلالي، والمصابة بتنزل للواطي."</strong></li>
+                <li><strong>صعود الدرج:</strong> الرجل السليمة (القوية) أولاً للأعلى ← الرجل المصابة + الأداة تتبعها لنفس الدرجة.</li>
+                <li><strong>نزول الدرج:</strong> الأداة + الرجل المصابة أولاً للأسفل (Eccentric lowering) ← الرجل السليمة تتبعها لنفس الدرجة.</li>
+              </ul>
+
+              <h3>5. أشهر الأخطاء السريرية التي يجب تجنبها</h3>
+              <ul>
+                <li>الاتكاء على الإبط ← تدمير الـ Brachial Plexus وتشوه القوام.</li>
+                <li>ضبط الارتفاع الخاطئ ← طويل: رفع الكتف وحدب. قصير: انحناء للأمام.</li>
+                <li>النظر للأسفل أثناء المشي ← يزحزح مركز الجاذبية للأمام ← سقوط. أجبر المريض على النظر للأمام.</li>
+                <li>تقريب الأداة للجسم زيادة ← تصغير قاعدة الدعم ← سقوط.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>Orthopedic Corner Summit &mdash; All 13 sections &mdash; Made with care for <strong>future clinicians</strong>
+    </p>
+  </footer>
+
+  <script>
+    // Language switcher
+    function switchLang(btn, lang, sectionId) {
+      const tabs = btn.parentElement.querySelectorAll('.lang-tab');
+      const panes = btn.closest('.sec-body').querySelectorAll('.content-pane');
+      tabs.forEach(t => t.classList.remove('active'));
+      panes.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`${sectionId}-${lang}`).classList.add('active');
+    }
+
+    // Scroll-triggered reveal
+    const cards = document.querySelectorAll('.section-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    cards.forEach(c => observer.observe(c));
+
+    // Active nav item on scroll
+    const navItems = document.querySelectorAll('.nav-item');
+    const sectionEls = document.querySelectorAll('.section-card');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          navItems.forEach(n => {
+            n.classList.toggle('active', n.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sectionEls.forEach(s => navObserver.observe(s));
+  </script>
+
+</body>
+
+</html>
